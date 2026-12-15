@@ -1,0 +1,20 @@
+S4 pair — synthetic data only
+receipts byte-identical: True | receipt canonical sha256: 8f41dec530cf756a46919f718d01ea7d19765374aaab7bfd065fe276e3a4d77d
+issuer authorization histories identical: True
+booking (derived from receipt payload): 2027-01-10T10:05:00Z to ACCTREF-SYN-B; rev 2 effective 10:04
+held evidence: retrospective attestation issued 2027-01-11T09:00:00Z, reporting historical held_from instants
+S4-A  rev2 held from 10:20 (after booking)
+  issuer-effective at booking: rev 2 -> ACCTREF-SYN-B (C=True) [policy conclusion: ESTABLISHED]
+  locally available at booking: rev 1 -> ACCTREF-SYN-A (C=False) [policy conclusion: ESTABLISHED]
+S4-B  rev2 held from 10:02 (before booking)
+  issuer-effective at booking: rev 2 -> ACCTREF-SYN-B (C=True) [policy conclusion: ESTABLISHED]
+  locally available at booking: rev 2 -> ACCTREF-SYN-B (C=True) [policy conclusion: ESTABLISHED]
+S4-A' held evidence removed (evidence removal)
+  issuer-effective at booking: rev 2 -> ACCTREF-SYN-B (C=True) [policy conclusion: ESTABLISHED]
+  locally available at booking: INDETERMINATE (no held-revisions evidence) (C=n/a) [policy conclusion: INDETERMINATE]
+Takeaway: the issuer-effective finding does not move; the locally
+available finding does — and without held-revisions evidence it
+alone is indeterminate, not guessed, while the issuer-effective
+conclusion stays established (per-finding sufficiency). Which
+finding governs is a policy choice that neither AER-1 nor the
+authorization-in-force draft makes. [SIM]/[POLICY]

@@ -1,0 +1,98 @@
+{
+  "scenario_id": "S4-B",
+  "scenario": "Authorization effective before booking but communicated afterwards (counterfactual twin: rev 2 held in time)",
+  "synthetic": true,
+  "label": "[SIM] Fully synthetic fixture; no real payment, account, or party.",
+  "execution_id": "exec-SYN-2027-0001",
+  "mandate": "mandate-SYN-2027-001",
+  "supplier": "sup-SYN-001",
+  "amount": {
+    "value": "100.00",
+    "currency": "EUR-SYN"
+  },
+  "acceptance_at": "2027-01-10T10:02:00Z",
+  "booking_time_source": "receipt_payload.booked_at",
+  "receipt_resolvable": true,
+  "execution_receipts": [
+    {
+      "id": "123e4567-e89b-42d3-a456-426614174104",
+      "receipt_schema_version": "0.4",
+      "created_at": "2027-01-10T10:05:01Z",
+      "tool": {
+        "name": "payment_booking",
+        "version": "1.0.0",
+        "scope": "private"
+      },
+      "provenance_class": "OBSERVED VIA GATEWAY",
+      "canonical_bytes": "eyJib29rZWRfYXQiOiIyMDI3LTAxLTEwVDEwOjA1OjAwWiIsImJvb2tlZF9kZXN0aW5hdGlvbiI6eyJpc3N1ZXIiOiJzeW50aGV0aWMtYmFuay1sZWRnZXIiLCJ2YWx1ZSI6IkFDQ1RSRUYtU1lOLUIifSwiZXhlY3V0aW9uX2lkIjoiZXhlYy1TWU4tMjAyNy0wMDAxIiwic3RhdHVzIjoiYm9va2VkIn0=",
+      "output_hash": "sha256:4515fe5e1afa8aba80fec63a050e0564873948c16c419029ef8bc2905322a0eb",
+      "metadata_hash": "sha256:c24a848cd7c19e4a8dbc6e7a7dac6528009bf2f5cab479bb534f636ce71a850d",
+      "verification_status": "verified"
+    }
+  ],
+  "authorization_history": [
+    {
+      "record_type": "destination_approval",
+      "supplier": "sup-SYN-001",
+      "mandate": "mandate-SYN-2027-001",
+      "execution_id": "exec-SYN-2027-0001",
+      "revision": 1,
+      "destination_account_ref": {
+        "issuer": "synthetic-bank-ledger",
+        "value": "ACCTREF-SYN-A"
+      },
+      "withdrawn": false,
+      "effective_from": "2027-01-01T09:00:00Z",
+      "issued_at": "2027-01-01T09:00:00Z",
+      "signed_by_role": "payer",
+      "digest": "sha256:79b4d7998ebf3a0e0e6fda24f5e69b8e7c87dfa092a4b1dd0efb9492806f7242"
+    },
+    {
+      "record_type": "destination_approval",
+      "supplier": "sup-SYN-001",
+      "mandate": "mandate-SYN-2027-001",
+      "execution_id": "exec-SYN-2027-0001",
+      "revision": 2,
+      "destination_account_ref": {
+        "issuer": "synthetic-bank-ledger",
+        "value": "ACCTREF-SYN-B"
+      },
+      "withdrawn": false,
+      "effective_from": "2027-01-10T10:04:00Z",
+      "issued_at": "2027-01-10T09:50:00Z",
+      "signed_by_role": "payer",
+      "digest": "sha256:ae2f119a08352d787e5729ae937784791026ca7b470f264b835647cca228f86b"
+    }
+  ],
+  "held_attestation": {
+    "record_type": "approval_acknowledgment",
+    "attestation_type": "held_revisions_retrospective",
+    "supplier": "sup-SYN-001",
+    "mandate": "mandate-SYN-2027-001",
+    "execution_id": "exec-SYN-2027-0001",
+    "issued_at": "2027-01-11T09:00:00Z",
+    "observation_window": {
+      "from": "2027-01-01T09:00:00Z",
+      "to": "2027-01-11T09:00:00Z"
+    },
+    "covers_period": "2027-01-01/2027-01-11",
+    "revisions_on_file": [
+      {
+        "revision": 1,
+        "held_from": "2027-01-01T09:00:00Z",
+        "held_from_semantics": "historical instant from which the enforcing party held this revision"
+      },
+      {
+        "revision": 2,
+        "held_from": "2027-01-10T10:02:00Z",
+        "held_from_semantics": "historical instant from which the enforcing party held this revision"
+      }
+    ],
+    "signed_by_role": "bank",
+    "digest": "sha256:003136e8a1d2a62b5a7293ab33e2fac8ebb71c529b0b595914823a913eb04713"
+  },
+  "policy": {
+    "governing_event": "booking",
+    "selection_basis": "locally_available"
+  }
+}

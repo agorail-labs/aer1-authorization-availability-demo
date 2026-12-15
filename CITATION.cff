@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this demonstration, please cite it as below."
+title: "AER-1 Authorization Availability Demonstration"
+authors:
+  - family-names: "Garg"
+    given-names: "Arjun"
+version: "0.1.0"
+date-released: 2026-12-15
+license: MIT
+abstract: >-
+  A reproducible, offline demonstration distinguishing issuer-effective
+  authorization from locally available authorization. Two synthetic
+  payment histories share a byte-identical AER-1-style execution receipt
+  and an identical issuer authorization history, differing only in when
+  an authorization revision became locally available to the enforcing
+  party. The issuer-effective finding is unchanged across the pair; the
+  locally available finding changes, and becomes indeterminate when the
+  held-revisions evidence is removed. All data is synthetic; the
+  demonstration claims no defect in either specification it draws on.
+keywords:
+  - execution receipts
+  - authorization
+  - AER-1
+  - audit
+  - reproducibility
+references:
+  - type: generic
+    title: "AER-1: A Portable Execution Receipt for AI Agent Tool Calls"
+    authors:
+      - family-names: "Zambo"
+        given-names: "B."
+    version: "draft-zambo-aer1-26"
+    url: "https://datatracker.ietf.org/doc/draft-zambo-aer1-26/"
+  - type: generic
+    title: "Evidence for Evaluating Changing Authorization: A Payments Case"
+    authors:
+      - family-names: "Garg"
+        given-names: "Arjun"
+    version: "draft-garg-audit-authorization-in-force-00"
+    url: "https://datatracker.ietf.org/doc/draft-garg-audit-authorization-in-force/"
