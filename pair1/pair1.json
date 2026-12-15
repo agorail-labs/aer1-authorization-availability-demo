@@ -1,0 +1,250 @@
+{
+  "ablations": [
+    {
+      "finding": "available",
+      "target": "availability_statements"
+    }
+  ],
+  "distinguishing_evidence": "AvailabilityStatement.available_at for revision 2 at the decision point",
+  "members": [
+    {
+      "authorization_history": [
+        {
+          "authorization_id": "AUTH-SIM-001",
+          "destination": {
+            "value": "ACCTREF-SYN-A"
+          },
+          "digest": "sha256:90ffb67d72d399e9d2e352074990a04d72866469edd9e793e583fc6ab21bc9ff",
+          "effective_at": "2027-01-01T00:00:00Z",
+          "revision_id": 1,
+          "time_evidence_ref": null
+        },
+        {
+          "authorization_id": "AUTH-SIM-001",
+          "destination": {
+            "value": "ACCTREF-SYN-B"
+          },
+          "digest": "sha256:d4df5ebd79afabad5614f2dcb80aa539d254020cc42acfc1935ba54058890e46",
+          "effective_at": "2027-01-10T10:04:00Z",
+          "revision_id": 2,
+          "time_evidence_ref": null
+        }
+      ],
+      "authorization_id": "AUTH-SIM-001",
+      "availability_statements": [
+        {
+          "asserted_by": "decision-point-platform",
+          "asserting_service": "decision-point-platform",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "available_at": "2027-01-01T00:20:00Z",
+          "delivery_route": "via_receiving_service",
+          "digest": "sha256:edc7be8a78f7d0d597c4d8c86507ced8942277799ffac310a18c71a7210892a0",
+          "enforcement_point": "EP-1",
+          "evidence_source": "decision-point statement [SIM]",
+          "issued_at": "2027-01-01T00:20:00Z",
+          "revision_digest": "sha256:90ffb67d72d399e9d2e352074990a04d72866469edd9e793e583fc6ab21bc9ff",
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement",
+          "time_evidence_ref": null
+        },
+        {
+          "asserted_by": "decision-point-platform",
+          "asserting_service": "decision-point-platform",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "available_at": "2027-01-10T10:02:00Z",
+          "delivery_route": "via_receiving_service",
+          "digest": "sha256:4845bd42ff6bdd5534cc5c27686cb99fe67172adaac3d185da1785fbb819fb4b",
+          "enforcement_point": "EP-1",
+          "evidence_source": "decision-point statement [SIM]",
+          "issued_at": "2027-01-11T09:00:00Z",
+          "revision_digest": "sha256:d4df5ebd79afabad5614f2dcb80aa539d254020cc42acfc1935ba54058890e46",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement",
+          "time_evidence_ref": null
+        }
+      ],
+      "enforcement_points": {
+        "EP-1": {
+          "platform": "decision-point-platform"
+        },
+        "EP-2": {
+          "platform": "decision-point-platform"
+        }
+      },
+      "execution_receipts": [
+        {
+          "canonical_bytes": "eyJib29rZWRfYXQiOiIyMDI3LTAxLTEwVDEwOjA1OjAwWiIsImJvb2tlZF9kZXN0aW5hdGlvbiI6eyJ2YWx1ZSI6IkFDQ1RSRUYtU1lOLUEifSwiZW5mb3JjZWRfcmV2aXNpb24iOnsiYXV0aG9yaXphdGlvbl9pZCI6IkFVVEgtU0lNLTAwMSIsInJldmlzaW9uX2RpZ2VzdCI6InNoYTI1Njo5MGZmYjY3ZDcyZDM5OWU5ZDJlMzUyMDc0OTkwYTA0ZDcyODY2NDY5ZWRkOWU3OTNlNTgzZmM2YWIyMWJjOWZmIiwicmV2aXNpb25faWQiOjF9LCJlbmZvcmNlbWVudF9wb2ludCI6IkVQLTEiLCJlbmZvcmNpbmdfc2VydmljZSI6ImVuZm9yY2VtZW50LXNlcnZpY2UiLCJleGVjdXRpb25faWQiOiJleGVjLXBhaXIxIiwic3RhdHVzIjoiYm9va2VkIn0=",
+          "created_at": "2027-01-10T10:05:00Z",
+          "id": "82a5c20a-9ea2-47ce-8b10-0cc5bfe29a3c",
+          "metadata_hash": "sha256:8f444899cb894d4f476d4f49271a0a76ad56991e3b67e828fd5fbf65a7a832c9",
+          "output_hash": "sha256:3c7cb199420563a80ebfd8e3e84d600415b6c2f9c4b8b13cb153d011ddd38a76",
+          "provenance_class": "OBSERVED VIA GATEWAY",
+          "receipt_schema_version": "0.4",
+          "tool": {
+            "name": "payment_booking",
+            "scope": "private",
+            "version": "1.0.0"
+          },
+          "verification_status": "verified"
+        }
+      ],
+      "receipt_statements": [
+        {
+          "asserted_by": "enforcement-service",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "digest": "sha256:e95a940c66e95e55e4a994693ef8c0aac81146e591e853a30aa3ceb7e546af48",
+          "evidence_source": "receiving-service statement [SIM]",
+          "issued_at": "2027-01-01T00:10:00Z",
+          "received_at": "2027-01-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_digest": "sha256:90ffb67d72d399e9d2e352074990a04d72866469edd9e793e583fc6ab21bc9ff",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement",
+          "time_evidence_ref": null
+        },
+        {
+          "asserted_by": "enforcement-service",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "digest": "sha256:eadb8c0ad4e738f822c851f7844172dbeccc0d4757c7857a415189650b2e1151",
+          "evidence_source": "receiving-service statement [SIM]",
+          "issued_at": "2027-01-10T09:58:00Z",
+          "received_at": "2027-01-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_digest": "sha256:d4df5ebd79afabad5614f2dcb80aa539d254020cc42acfc1935ba54058890e46",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement",
+          "time_evidence_ref": null
+        }
+      ],
+      "scenario": "rev2 available at the decision point 10:02 (retrospective statement, issued 2027-01-11)",
+      "scenario_id": "Pair1A"
+    },
+    {
+      "authorization_history": [
+        {
+          "authorization_id": "AUTH-SIM-001",
+          "destination": {
+            "value": "ACCTREF-SYN-A"
+          },
+          "digest": "sha256:90ffb67d72d399e9d2e352074990a04d72866469edd9e793e583fc6ab21bc9ff",
+          "effective_at": "2027-01-01T00:00:00Z",
+          "revision_id": 1,
+          "time_evidence_ref": null
+        },
+        {
+          "authorization_id": "AUTH-SIM-001",
+          "destination": {
+            "value": "ACCTREF-SYN-B"
+          },
+          "digest": "sha256:d4df5ebd79afabad5614f2dcb80aa539d254020cc42acfc1935ba54058890e46",
+          "effective_at": "2027-01-10T10:04:00Z",
+          "revision_id": 2,
+          "time_evidence_ref": null
+        }
+      ],
+      "authorization_id": "AUTH-SIM-001",
+      "availability_statements": [
+        {
+          "asserted_by": "decision-point-platform",
+          "asserting_service": "decision-point-platform",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "available_at": "2027-01-01T00:20:00Z",
+          "delivery_route": "via_receiving_service",
+          "digest": "sha256:edc7be8a78f7d0d597c4d8c86507ced8942277799ffac310a18c71a7210892a0",
+          "enforcement_point": "EP-1",
+          "evidence_source": "decision-point statement [SIM]",
+          "issued_at": "2027-01-01T00:20:00Z",
+          "revision_digest": "sha256:90ffb67d72d399e9d2e352074990a04d72866469edd9e793e583fc6ab21bc9ff",
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement",
+          "time_evidence_ref": null
+        },
+        {
+          "asserted_by": "decision-point-platform",
+          "asserting_service": "decision-point-platform",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "available_at": "2027-01-10T10:20:00Z",
+          "delivery_route": "via_receiving_service",
+          "digest": "sha256:6e616777100ea42564be73dec96f9af490f19bc77cad37413af2fbb4b06949fa",
+          "enforcement_point": "EP-1",
+          "evidence_source": "decision-point statement [SIM]",
+          "issued_at": "2027-01-11T09:00:00Z",
+          "revision_digest": "sha256:d4df5ebd79afabad5614f2dcb80aa539d254020cc42acfc1935ba54058890e46",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement",
+          "time_evidence_ref": null
+        }
+      ],
+      "enforcement_points": {
+        "EP-1": {
+          "platform": "decision-point-platform"
+        },
+        "EP-2": {
+          "platform": "decision-point-platform"
+        }
+      },
+      "execution_receipts": [
+        {
+          "canonical_bytes": "eyJib29rZWRfYXQiOiIyMDI3LTAxLTEwVDEwOjA1OjAwWiIsImJvb2tlZF9kZXN0aW5hdGlvbiI6eyJ2YWx1ZSI6IkFDQ1RSRUYtU1lOLUEifSwiZW5mb3JjZWRfcmV2aXNpb24iOnsiYXV0aG9yaXphdGlvbl9pZCI6IkFVVEgtU0lNLTAwMSIsInJldmlzaW9uX2RpZ2VzdCI6InNoYTI1Njo5MGZmYjY3ZDcyZDM5OWU5ZDJlMzUyMDc0OTkwYTA0ZDcyODY2NDY5ZWRkOWU3OTNlNTgzZmM2YWIyMWJjOWZmIiwicmV2aXNpb25faWQiOjF9LCJlbmZvcmNlbWVudF9wb2ludCI6IkVQLTEiLCJlbmZvcmNpbmdfc2VydmljZSI6ImVuZm9yY2VtZW50LXNlcnZpY2UiLCJleGVjdXRpb25faWQiOiJleGVjLXBhaXIxIiwic3RhdHVzIjoiYm9va2VkIn0=",
+          "created_at": "2027-01-10T10:05:00Z",
+          "id": "82a5c20a-9ea2-47ce-8b10-0cc5bfe29a3c",
+          "metadata_hash": "sha256:8f444899cb894d4f476d4f49271a0a76ad56991e3b67e828fd5fbf65a7a832c9",
+          "output_hash": "sha256:3c7cb199420563a80ebfd8e3e84d600415b6c2f9c4b8b13cb153d011ddd38a76",
+          "provenance_class": "OBSERVED VIA GATEWAY",
+          "receipt_schema_version": "0.4",
+          "tool": {
+            "name": "payment_booking",
+            "scope": "private",
+            "version": "1.0.0"
+          },
+          "verification_status": "verified"
+        }
+      ],
+      "receipt_statements": [
+        {
+          "asserted_by": "enforcement-service",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "digest": "sha256:e95a940c66e95e55e4a994693ef8c0aac81146e591e853a30aa3ceb7e546af48",
+          "evidence_source": "receiving-service statement [SIM]",
+          "issued_at": "2027-01-01T00:10:00Z",
+          "received_at": "2027-01-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_digest": "sha256:90ffb67d72d399e9d2e352074990a04d72866469edd9e793e583fc6ab21bc9ff",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement",
+          "time_evidence_ref": null
+        },
+        {
+          "asserted_by": "enforcement-service",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "authorization_id": "AUTH-SIM-001",
+          "digest": "sha256:eadb8c0ad4e738f822c851f7844172dbeccc0d4757c7857a415189650b2e1151",
+          "evidence_source": "receiving-service statement [SIM]",
+          "issued_at": "2027-01-10T09:58:00Z",
+          "received_at": "2027-01-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_digest": "sha256:d4df5ebd79afabad5614f2dcb80aa539d254020cc42acfc1935ba54058890e46",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement",
+          "time_evidence_ref": null
+        }
+      ],
+      "scenario": "rev2 available at the decision point 10:20 (retrospective statement, issued 2027-01-11)",
+      "scenario_id": "Pair1B"
+    }
+  ],
+  "pair_id": "Pair1",
+  "shared_components": [
+    "authorization_history",
+    "execution_receipts",
+    "receipt_statements"
+  ],
+  "title": "Received vs available"
+}

@@ -1,0 +1,38 @@
+Pair 1 -- Received vs available
+===============================
+
+Fixture digests: all records in both histories recompute OK (issuer history, receipt statements, availability statements).
+Execution receipt hashes (Pair1A): OK
+Execution receipt hashes (Pair1B): OK
+
+Shared evidence (canonical-JSON SHA-256 over authorization_history, execution_receipts, receipt_statements):
+  member A: sha256:9b5f00efa7421e8a5fa18a015b7666e6cc3681d73078c25cbce8edb468fa6d02
+  member B: sha256:9b5f00efa7421e8a5fa18a015b7666e6cc3681d73078c25cbce8edb468fa6d02
+  hash-identical: True
+Everything except the availability statements (and the members' descriptive labels) is identical: True
+Distinguishing evidence: AvailabilityStatement.available_at for revision 2 at the decision point
+  revision 2 available_at: member A 2027-01-10T10:02:00Z, member B 2027-01-10T10:20:00Z
+
+Member A (Pair1A):
+  booking: 2027-01-10T10:05:00Z to ACCTREF-SYN-A at enforcement point EP-1 (enforcing service: enforcement-service)
+  issuer-effective revision: 2
+  received revision:         2
+  locally available revision: 2
+  enforced revision:         1 (grade: CLAIM_OF_USE)
+  inconsistent evidence:     none
+
+Member B (Pair1B):
+  booking: 2027-01-10T10:05:00Z to ACCTREF-SYN-A at enforcement point EP-1 (enforcing service: enforcement-service)
+  issuer-effective revision: 2
+  received revision:         2
+  locally available revision: 1
+  enforced revision:         1 (grade: CLAIM_OF_USE)
+  inconsistent evidence:     none
+
+Findings that differ between the members: available
+
+Removal experiment -- availability statements removed:
+  member A: locally available -> INDETERMINATE; effective 2, received 2, enforced 1 (others unchanged: True)
+  member B: locally available -> INDETERMINATE; effective 2, received 2, enforced 1 (others unchanged: True)
+
+Reading: the issuer history, the receipt and the receipt acknowledgment are the same in both histories, and the issuer-effective, received and enforced findings agree. Only the decision point's own availability statement separates the histories: with it, the locally available finding differs (revision 2 vs revision 1); without it, that finding is indeterminate in both, and the rest stand.

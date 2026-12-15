@@ -1,0 +1,5 @@
+4c7963bf66fc5c7f331beaeb0d756d0484e6a27296599656dd2c01d4947b3775  ./README.md
+a2f0da9c0b4f7e9ec168d0aadb50643ff3ede7dbdcf0d8e98b5398819a33f36e  ./expected_output.txt
+02668747623f9dea6c820a02e7b55cd35cdf4cccd4bf02a0b6e7f92d9b5d391f  ./pair1.json
+afbf9e4ee7c23554319eeafa365036ecea1ace5721aa79a5f0c9bde76e8f9431  ./run_pair1.py
+43d0e95ac82c8a1efec700c84b8a6ee62b095438fefdc966ec3aaeac4e45e01e  ./tests/test_pair1.py
