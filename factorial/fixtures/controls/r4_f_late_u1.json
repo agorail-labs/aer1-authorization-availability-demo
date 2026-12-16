@@ -1,0 +1,121 @@
+{
+  "authorization_history": [
+    {
+      "authorization_id": "AUTH-SIM-201",
+      "destination": {
+        "value": "ACCTREF-SYN-A"
+      },
+      "digest": "sha256:987b4c3356e738812915d91c9fa505e416522443cca2f19fdcbd84d23fff002c",
+      "effective_at": "2027-03-01T00:00:00Z",
+      "revision_id": 1,
+      "time_evidence_ref": null
+    },
+    {
+      "authorization_id": "AUTH-SIM-201",
+      "destination": {
+        "value": "ACCTREF-SYN-A"
+      },
+      "digest": "sha256:7161dcb86967bbd4e34488092364321cb85b905d256fa1e8259e60ad6b87d9b6",
+      "effective_at": "2027-03-10T10:04:00Z",
+      "revision_id": 2,
+      "time_evidence_ref": null
+    }
+  ],
+  "authorization_id": "AUTH-SIM-201",
+  "availability_statements": [
+    {
+      "asserted_by": "decision-point-platform",
+      "asserting_service": "decision-point-platform",
+      "authentication": "unsigned [SIM: digest only, not a signature]",
+      "authorization_id": "AUTH-SIM-201",
+      "available_at": "2027-03-01T00:20:00Z",
+      "delivery_route": "via_receiving_service",
+      "digest": "sha256:d6095dd48d0fe87e4ffd64d134e6c1cb455232192db849eacd9585d8818a9764",
+      "enforcement_point": "EP-1",
+      "evidence_source": "decision-point statement [SIM]",
+      "issued_at": "2027-03-01T00:20:00Z",
+      "revision_digest": "sha256:987b4c3356e738812915d91c9fa505e416522443cca2f19fdcbd84d23fff002c",
+      "revision_id": 1,
+      "statement_type": "AvailabilityStatement",
+      "time_evidence_ref": null
+    },
+    {
+      "asserted_by": "decision-point-platform",
+      "asserting_service": "decision-point-platform",
+      "authentication": "unsigned [SIM: digest only, not a signature]",
+      "authorization_id": "AUTH-SIM-201",
+      "available_at": "2027-03-10T10:20:00Z",
+      "delivery_route": "via_receiving_service",
+      "digest": "sha256:1875999bb31a25cbee6202cc6633a41c048a21a4d3d70046fdb222dbf582ce5c",
+      "enforcement_point": "EP-1",
+      "evidence_source": "decision-point statement [SIM]",
+      "issued_at": "2027-03-11T09:00:00Z",
+      "revision_digest": "sha256:7161dcb86967bbd4e34488092364321cb85b905d256fa1e8259e60ad6b87d9b6",
+      "revision_id": 2,
+      "statement_type": "AvailabilityStatement",
+      "time_evidence_ref": null
+    }
+  ],
+  "base_scenario_id": "F-LATE-U1",
+  "control": "use claim stripped from the committed payload (commitments honestly recomputed)",
+  "control_kind": "removal",
+  "enforcement_points": {
+    "EP-1": {
+      "platform": "decision-point-platform"
+    }
+  },
+  "enforcement_statements": [],
+  "execution_receipts": [
+    {
+      "canonical_bytes": "eyJib29rZWRfYXQiOiIyMDI3LTAzLTEwVDEwOjA1OjAwWiIsImJvb2tlZF9kZXN0aW5hdGlvbiI6eyJ2YWx1ZSI6IkFDQ1RSRUYtU1lOLUEifSwiZW5mb3JjZW1lbnRfcG9pbnQiOiJFUC0xIiwiZW5mb3JjaW5nX3NlcnZpY2UiOiJlbmZvcmNlbWVudC1zZXJ2aWNlIiwiZXhlY3V0aW9uX2lkIjoiZXhlYy1mYWN0b3JpYWwiLCJzdGF0dXMiOiJib29rZWQifQ==",
+      "created_at": "2027-03-10T10:05:00Z",
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "metadata_hash": "sha256:5f0984b21484af8cfc1cb97622a0dcd0d7e3a259f196983810a12f0dede50694",
+      "output_hash": "sha256:f1269881c8e796cb79d53b3b009866e0ee3dacf820ef8f2b6c9d1aff0319c7d0",
+      "provenance_class": "OBSERVED VIA GATEWAY",
+      "receipt_schema_version": "0.4",
+      "tool": {
+        "name": "payment_booking",
+        "scope": "private",
+        "version": "1.0.0"
+      },
+      "verification_status": "verified"
+    }
+  ],
+  "factors": {
+    "availability_of_rev2": "LATE",
+    "reported_use": 1
+  },
+  "receipt_statements": [
+    {
+      "asserted_by": "enforcement-service",
+      "authentication": "unsigned [SIM: digest only, not a signature]",
+      "authorization_id": "AUTH-SIM-201",
+      "digest": "sha256:c1b3d10fd21550dac13967e35b9c5d0686fe47f1a2b6183daf51b491e286a321",
+      "evidence_source": "receiving-service statement [SIM]",
+      "issued_at": "2027-03-01T00:10:00Z",
+      "received_at": "2027-03-01T00:10:00Z",
+      "receiving_service": "enforcement-service",
+      "revision_digest": "sha256:987b4c3356e738812915d91c9fa505e416522443cca2f19fdcbd84d23fff002c",
+      "revision_id": 1,
+      "statement_type": "ReceiptStatement",
+      "time_evidence_ref": null
+    },
+    {
+      "asserted_by": "enforcement-service",
+      "authentication": "unsigned [SIM: digest only, not a signature]",
+      "authorization_id": "AUTH-SIM-201",
+      "digest": "sha256:2d7f1b15181c0703f177d2c1463ff9d00c3ff81a15ffc7bf91a8f297c2d4f846",
+      "evidence_source": "receiving-service statement [SIM]",
+      "issued_at": "2027-03-10T09:58:00Z",
+      "received_at": "2027-03-10T09:58:00Z",
+      "receiving_service": "enforcement-service",
+      "revision_digest": "sha256:7161dcb86967bbd4e34488092364321cb85b905d256fa1e8259e60ad6b87d9b6",
+      "revision_id": 2,
+      "statement_type": "ReceiptStatement",
+      "time_evidence_ref": null
+    }
+  ],
+  "scenario": "control R4 on F-LATE-U1: use claim stripped from the committed payload (commitments honestly recomputed)",
+  "scenario_id": "F-LATE-U1-R4"
+}
