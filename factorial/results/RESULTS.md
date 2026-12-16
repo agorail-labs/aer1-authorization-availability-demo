@@ -118,7 +118,8 @@ revision 2 has no issuer record; every revision-2 statement fails
 the join and is excluded as inconsistent evidence, so received and
 available fall back to what the revision-1 statements establish
 (1), effective is 1, and a revision-2 use claim cannot join and is
-rejected. What remains knowable is exactly the revision-1 world.
+rejected. Revision 1 is the highest witnessed revision on the
+retained evidence; this does not establish a complete revision-1 world.
 
 Tamper controls:
 
