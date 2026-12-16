@@ -1,0 +1,19 @@
+test_ablation (test_revocation_pair.RevocationPairTests.test_ablation) ... ok
+test_change_bound_to_correct_issuer (test_revocation_pair.RevocationPairTests.test_change_bound_to_correct_issuer) ... ok
+test_continuity_required (test_revocation_pair.RevocationPairTests.test_continuity_required) ... ok
+test_inconsistent_route (test_revocation_pair.RevocationPairTests.test_inconsistent_route) ... ok
+test_late_record_not_contemporaneous (test_revocation_pair.RevocationPairTests.test_late_record_not_contemporaneous) ... ok
+test_logical_time_types (test_revocation_pair.RevocationPairTests.test_logical_time_types) ... ok
+test_matched_results (test_revocation_pair.RevocationPairTests.test_matched_results) ... ok
+test_no_proof_of_application_or_admission_policy (test_revocation_pair.RevocationPairTests.test_no_proof_of_application_or_admission_policy) ... ok
+test_platform_not_worker_is_asserter (test_revocation_pair.RevocationPairTests.test_platform_not_worker_is_asserter) ... ok
+test_prior_grant_binding (test_revocation_pair.RevocationPairTests.test_prior_grant_binding) ... ok
+test_shared_evidence (test_revocation_pair.RevocationPairTests.test_shared_evidence) ... ok
+test_tamper (test_revocation_pair.RevocationPairTests.test_tamper) ... ok
+test_unknown_evidence_not_negative_fact (test_revocation_pair.RevocationPairTests.test_unknown_evidence_not_negative_fact) ... ok
+test_wrong_scope_even_when_resealed (test_revocation_pair.RevocationPairTests.test_wrong_scope_even_when_resealed) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.005s
+
+OK
