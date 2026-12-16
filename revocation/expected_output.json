@@ -1,0 +1,98 @@
+{
+  "contemporaneous": {
+    "early": {
+      "actual_application": "not_established",
+      "admission_policy_verdict": "not_evaluated",
+      "boundary_accepted": "revoked",
+      "historical_truth_independently_verified": false,
+      "issuer_effective": "revoked",
+      "reported_outcome": "allow",
+      "reported_used": "r1",
+      "worker_available": "revoked",
+      "worker_evidence": "synthetic_contemporaneous_snapshot"
+    },
+    "late": {
+      "actual_application": "not_established",
+      "admission_policy_verdict": "not_evaluated",
+      "boundary_accepted": "revoked",
+      "historical_truth_independently_verified": false,
+      "issuer_effective": "revoked",
+      "reported_outcome": "allow",
+      "reported_used": "r1",
+      "worker_available": "prior_active_revision_only",
+      "worker_evidence": "synthetic_contemporaneous_snapshot"
+    },
+    "removed": {
+      "early": {
+        "actual_application": "not_established",
+        "admission_policy_verdict": "not_evaluated",
+        "boundary_accepted": "revoked",
+        "historical_truth_independently_verified": false,
+        "issuer_effective": "revoked",
+        "reported_outcome": "allow",
+        "reported_used": "r1",
+        "worker_available": "indeterminate",
+        "worker_evidence": "absent"
+      },
+      "late": {
+        "actual_application": "not_established",
+        "admission_policy_verdict": "not_evaluated",
+        "boundary_accepted": "revoked",
+        "historical_truth_independently_verified": false,
+        "issuer_effective": "revoked",
+        "reported_outcome": "allow",
+        "reported_used": "r1",
+        "worker_available": "indeterminate",
+        "worker_evidence": "absent"
+      }
+    }
+  },
+  "retrospective": {
+    "early": {
+      "actual_application": "not_established",
+      "admission_policy_verdict": "not_evaluated",
+      "boundary_accepted": "revoked",
+      "historical_truth_independently_verified": false,
+      "issuer_effective": "revoked",
+      "reported_outcome": "allow",
+      "reported_used": "r1",
+      "worker_available": "revoked",
+      "worker_evidence": "retrospective_assertion"
+    },
+    "late": {
+      "actual_application": "not_established",
+      "admission_policy_verdict": "not_evaluated",
+      "boundary_accepted": "revoked",
+      "historical_truth_independently_verified": false,
+      "issuer_effective": "revoked",
+      "reported_outcome": "allow",
+      "reported_used": "r1",
+      "worker_available": "prior_active_revision_only",
+      "worker_evidence": "retrospective_assertion"
+    },
+    "removed": {
+      "early": {
+        "actual_application": "not_established",
+        "admission_policy_verdict": "not_evaluated",
+        "boundary_accepted": "revoked",
+        "historical_truth_independently_verified": false,
+        "issuer_effective": "revoked",
+        "reported_outcome": "allow",
+        "reported_used": "r1",
+        "worker_available": "indeterminate",
+        "worker_evidence": "absent"
+      },
+      "late": {
+        "actual_application": "not_established",
+        "admission_policy_verdict": "not_evaluated",
+        "boundary_accepted": "revoked",
+        "historical_truth_independently_verified": false,
+        "issuer_effective": "revoked",
+        "reported_outcome": "allow",
+        "reported_used": "r1",
+        "worker_available": "indeterminate",
+        "worker_evidence": "absent"
+      }
+    }
+  }
+}
