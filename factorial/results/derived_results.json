@@ -1,0 +1,3742 @@
+{
+  "controls": {
+    "C5-CONFLICTING-AVAILABILITY-ONSETS": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            2
+          ],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [
+        {
+          "enforcement_point": "EP-1",
+          "family": "availability_statements",
+          "reason": "CONFLICTING_AVAILABILITY_ONSETS: 2 statements for revision 2 at enforcement point 'EP-1' assert different first-availability onsets ['2027-03-10T10:02:00Z', '2027-03-10T10:20:00Z']; an availability statement asserts the time FROM which the revision was available (design rule R8), so at most one onset can be true and the evaluator does not choose between them -- all are excluded and the conflict is recorded",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "enforcement_point": "EP-1",
+          "family": "availability_statements",
+          "reason": "CONFLICTING_AVAILABILITY_ONSETS: 2 statements for revision 2 at enforcement point 'EP-1' assert different first-availability onsets ['2027-03-10T10:02:00Z', '2027-03-10T10:20:00Z']; an availability statement asserts the time FROM which the revision was available (design rule R8), so at most one onset can be true and the evaluator does not choose between them -- all are excluded and the conflict is recorded",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        }
+      ],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [
+          {
+            "enforcement_point": "EP-1",
+            "family": "availability_statements",
+            "reason": "CONFLICTING_AVAILABILITY_ONSETS: 2 statements for revision 2 at enforcement point 'EP-1' assert different first-availability onsets ['2027-03-10T10:02:00Z', '2027-03-10T10:20:00Z']; an availability statement asserts the time FROM which the revision was available (design rule R8), so at most one onset can be true and the evaluator does not choose between them -- all are excluded and the conflict is recorded",
+            "revision_id": 2,
+            "statement_type": "AvailabilityStatement"
+          },
+          {
+            "enforcement_point": "EP-1",
+            "family": "availability_statements",
+            "reason": "CONFLICTING_AVAILABILITY_ONSETS: 2 statements for revision 2 at enforcement point 'EP-1' assert different first-availability onsets ['2027-03-10T10:02:00Z', '2027-03-10T10:20:00Z']; an availability statement asserts the time FROM which the revision was available (design rule R8), so at most one onset can be true and the evaluator does not choose between them -- all are excluded and the conflict is recorded",
+            "revision_id": 2,
+            "statement_type": "AvailabilityStatement"
+          }
+        ],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "inconsistent evidence excluded: [\"availability_statements rev 2 (CONFLICTING_AVAILABILITY_ONSETS: 2 statements for revision 2 at enforcement point 'EP-1' assert different first-availability onsets ['2027-03-10T10:02:00Z', '2027-03-10T10:20:00Z']; an availability statement asserts the time FROM which the revision was available (design rule R8), so at most one onset can be true and the evaluator does not choose between them -- all are excluded and the conflict is recorded)\", \"availability_statements rev 2 (CONFLICTING_AVAILABILITY_ONSETS: 2 statements for revision 2 at enforcement point 'EP-1' assert different first-availability onsets ['2027-03-10T10:02:00Z', '2027-03-10T10:20:00Z']; an availability statement asserts the time FROM which the revision was available (design rule R8), so at most one onset can be true and the evaluator does not choose between them -- all are excluded and the conflict is recorded)\"]; statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone",
+      "received_rev": "2",
+      "scenario": "consistency control on F-EARLY-U1: a second availability statement for revision 2 asserts first availability from 10:20, conflicting with the 10:02 onset already in evidence (both digests honestly computed)",
+      "scenario_id": "C5-CONFLICTING-AVAILABILITY-ONSETS",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U1-R1": {
+      "available_rev": "INDETERMINATE",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "UNRESOLVED",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid AvailabilityStatement covers the executing enforcement point, so availability there cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_AVAILABILITY_STATEMENT_FOR_ENFORCEMENT_POINT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "UNRESOLVED",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE; availability corroboration unresolved: no valid availability statement establishes whether revision 1 was available at EP-1 at the booking instant",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); available (INDETERMINATE) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: available finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R1 on F-EARLY-U1: all availability statements removed",
+      "scenario_id": "F-EARLY-U1-R1",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U1-R2": {
+      "available_rev": "2",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid ReceiptStatement names the enforcing service, so receipt by that service cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "other_receiving_services": [],
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_RECEIPT_STATEMENT_FOR_ENFORCING_SERVICE",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); available (2) != enforced (1); received (INDETERMINATE) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: received finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "INDETERMINATE",
+      "scenario": "control R2 on F-EARLY-U1: all receipt statements removed",
+      "scenario_id": "F-EARLY-U1-R2",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:02:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U1-R3": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "1",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 1
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "1",
+          "other_receiving_services": [],
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        }
+      },
+      "inconsistent_evidence": [
+        {
+          "enforcement_point": null,
+          "family": "receipt_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "enforcement_point": "EP-1",
+          "family": "availability_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        }
+      ],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [
+          {
+            "enforcement_point": null,
+            "family": "receipt_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "ReceiptStatement"
+          },
+          {
+            "enforcement_point": "EP-1",
+            "family": "availability_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "AvailabilityStatement"
+          }
+        ],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "inconsistent evidence excluded: ['receipt_statements rev 2 (revision_id 2 has no issuer record)', 'availability_statements rev 2 (revision_id 2 has no issuer record)']; statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "NONE: all four derived revisions agree (rev 1); no governing-basis choice changes any conclusion",
+      "received_rev": "1",
+      "scenario": "control R3 on F-EARLY-U1: issuer history truncated to revision 1",
+      "scenario_id": "F-EARLY-U1-R3",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U1-R4": {
+      "available_rev": "2",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "NOT_APPLICABLE",
+      "enforced_flags": [],
+      "enforced_grade": "NONE",
+      "enforced_rev": "INDETERMINATE",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "NOT_APPLICABLE",
+          "candidates": [],
+          "detail": "the committed payload carries no use claim, so the enforced revision cannot be determined from the execution evidence (enforcement is not inferable from availability or receipt)",
+          "flags": [],
+          "grade": "NONE",
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_USE_CLAIM_IN_PAYLOAD",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (INDETERMINATE); available (2) != enforced (INDETERMINATE); received (2) != enforced (INDETERMINATE) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: enforced finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R4 on F-EARLY-U1: use claim stripped from the committed payload (commitments honestly recomputed)",
+      "scenario_id": "F-EARLY-U1-R4",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:02:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U2-R1": {
+      "available_rev": "INDETERMINATE",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "UNRESOLVED",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "2",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid AvailabilityStatement covers the executing enforcement point, so availability there cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_AVAILABILITY_STATEMENT_FOR_ENFORCEMENT_POINT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "UNRESOLVED",
+          "candidates": [
+            2
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 2 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE; availability corroboration unresolved: no valid availability statement establishes whether revision 2 was available at EP-1 at the booking instant",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- available (INDETERMINATE) != enforced (2) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: available finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R1 on F-EARLY-U2: all availability statements removed",
+      "scenario_id": "F-EARLY-U2-R1",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U2-R2": {
+      "available_rev": "2",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "2",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            2
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 2 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid ReceiptStatement names the enforcing service, so receipt by that service cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "other_receiving_services": [],
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_RECEIPT_STATEMENT_FOR_ENFORCING_SERVICE",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- received (INDETERMINATE) != enforced (2) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: received finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "INDETERMINATE",
+      "scenario": "control R2 on F-EARLY-U2: all receipt statements removed",
+      "scenario_id": "F-EARLY-U2-R2",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:02:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U2-R3": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "1",
+      "enforced_availability_consistency": "NOT_APPLICABLE",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE_REJECTED",
+      "enforced_rev": "INDETERMINATE",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 1
+        },
+        "enforced": {
+          "availability_consistency": "NOT_APPLICABLE",
+          "candidates": [],
+          "detail": "the payload's use claim carries an identity triple that does not join to the issuer record; the claim is rejected",
+          "flags": [],
+          "grade": "CLAIM_OF_USE_REJECTED",
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_USE_CLAIM_JOIN_FAILURE",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "1",
+          "other_receiving_services": [],
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        }
+      },
+      "inconsistent_evidence": [
+        {
+          "enforcement_point": null,
+          "family": "receipt_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "enforcement_point": "EP-1",
+          "family": "availability_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "family": "execution_receipts",
+          "reason": "payload use-claim identity triple does not join to the unique issuer record",
+          "revision_id": 2,
+          "statement_type": "ExecutionPayloadUseClaim"
+        }
+      ],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [
+          {
+            "enforcement_point": null,
+            "family": "receipt_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "ReceiptStatement"
+          },
+          {
+            "enforcement_point": "EP-1",
+            "family": "availability_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "AvailabilityStatement"
+          }
+        ],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "inconsistent evidence excluded: ['receipt_statements rev 2 (revision_id 2 has no issuer record)', 'availability_statements rev 2 (revision_id 2 has no issuer record)', 'execution_receipts rev 2 (payload use-claim identity triple does not join to the unique issuer record)']; statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (1) != enforced (INDETERMINATE); available (1) != enforced (INDETERMINATE); received (1) != enforced (INDETERMINATE) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: enforced finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "1",
+      "scenario": "control R3 on F-EARLY-U2: issuer history truncated to revision 1",
+      "scenario_id": "F-EARLY-U2-R3",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U2-R4": {
+      "available_rev": "2",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "NOT_APPLICABLE",
+      "enforced_flags": [],
+      "enforced_grade": "NONE",
+      "enforced_rev": "INDETERMINATE",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "NOT_APPLICABLE",
+          "candidates": [],
+          "detail": "the committed payload carries no use claim, so the enforced revision cannot be determined from the execution evidence (enforcement is not inferable from availability or receipt)",
+          "flags": [],
+          "grade": "NONE",
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_USE_CLAIM_IN_PAYLOAD",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (INDETERMINATE); available (2) != enforced (INDETERMINATE); received (2) != enforced (INDETERMINATE) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: enforced finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R4 on F-EARLY-U2: use claim stripped from the committed payload (commitments honestly recomputed)",
+      "scenario_id": "F-EARLY-U2-R4",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:02:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U1-R1": {
+      "available_rev": "INDETERMINATE",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "UNRESOLVED",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid AvailabilityStatement covers the executing enforcement point, so availability there cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_AVAILABILITY_STATEMENT_FOR_ENFORCEMENT_POINT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "UNRESOLVED",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE; availability corroboration unresolved: no valid availability statement establishes whether revision 1 was available at EP-1 at the booking instant",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); available (INDETERMINATE) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: available finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R1 on F-LATE-U1: all availability statements removed",
+      "scenario_id": "F-LATE-U1-R1",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U1-R2": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid ReceiptStatement names the enforcing service, so receipt by that service cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "other_receiving_services": [],
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_RECEIPT_STATEMENT_FOR_ENFORCING_SERVICE",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); received (INDETERMINATE) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: received finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "INDETERMINATE",
+      "scenario": "control R2 on F-LATE-U1: all receipt statements removed",
+      "scenario_id": "F-LATE-U1-R2",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U1-R3": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "1",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 1
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "1",
+          "other_receiving_services": [],
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        }
+      },
+      "inconsistent_evidence": [
+        {
+          "enforcement_point": null,
+          "family": "receipt_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "enforcement_point": "EP-1",
+          "family": "availability_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        }
+      ],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [
+          {
+            "enforcement_point": null,
+            "family": "receipt_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "ReceiptStatement"
+          },
+          {
+            "enforcement_point": "EP-1",
+            "family": "availability_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "AvailabilityStatement"
+          }
+        ],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "inconsistent evidence excluded: ['receipt_statements rev 2 (revision_id 2 has no issuer record)', 'availability_statements rev 2 (revision_id 2 has no issuer record)']; statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "NONE: all four derived revisions agree (rev 1); no governing-basis choice changes any conclusion",
+      "received_rev": "1",
+      "scenario": "control R3 on F-LATE-U1: issuer history truncated to revision 1",
+      "scenario_id": "F-LATE-U1-R3",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U1-R4": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "NOT_APPLICABLE",
+      "enforced_flags": [],
+      "enforced_grade": "NONE",
+      "enforced_rev": "INDETERMINATE",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "NOT_APPLICABLE",
+          "candidates": [],
+          "detail": "the committed payload carries no use claim, so the enforced revision cannot be determined from the execution evidence (enforcement is not inferable from availability or receipt)",
+          "flags": [],
+          "grade": "NONE",
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_USE_CLAIM_IN_PAYLOAD",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (INDETERMINATE); available (1) != enforced (INDETERMINATE); received (2) != enforced (INDETERMINATE) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: enforced finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R4 on F-LATE-U1: use claim stripped from the committed payload (commitments honestly recomputed)",
+      "scenario_id": "F-LATE-U1-R4",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U2-R1": {
+      "available_rev": "INDETERMINATE",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "UNRESOLVED",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "2",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid AvailabilityStatement covers the executing enforcement point, so availability there cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_AVAILABILITY_STATEMENT_FOR_ENFORCEMENT_POINT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "UNRESOLVED",
+          "candidates": [
+            2
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 2 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE; availability corroboration unresolved: no valid availability statement establishes whether revision 2 was available at EP-1 at the booking instant",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- available (INDETERMINATE) != enforced (2) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: available finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R1 on F-LATE-U2: all availability statements removed",
+      "scenario_id": "F-LATE-U2-R1",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U2-R2": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [
+        {
+          "code": "ENFORCED_NOT_AVAILABLE_AT_DECISION",
+          "detail": "the use claim names revision 2, whose availability at EP-1 is established only from 2027-03-10T10:20:00Z, after the 2027-03-10T10:05:00Z booking"
+        }
+      ],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "INCONSISTENT",
+      "enforced_flags": [
+        "USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY"
+      ],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "2",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "INCONSISTENT",
+          "candidates": [
+            2
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 2 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE; FLAGGED USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY: the claim names revision 2, but its availability at EP-1 is established only after the 2027-03-10T10:05:00Z booking, so the availability evidence does not corroborate the claim. The claim is reported as made and keeps its grade; the evaluator does not call it false -- the availability statement is itself an unsigned assertion, and the discrepancy is preserved, not resolved",
+          "flags": [
+            "USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY"
+          ],
+          "grade": "CLAIM_OF_USE",
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "no valid ReceiptStatement names the enforcing service, so receipt by that service cannot be determined (not a negative fact)",
+          "highest_actually": null,
+          "label": "INDETERMINATE",
+          "other_receiving_services": [],
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_RECEIPT_STATEMENT_FOR_ENFORCING_SERVICE",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [
+            1,
+            2
+          ],
+          "witnessed_revision": null
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "conflicting assertions: ['ENFORCED_NOT_AVAILABLE_AT_DECISION']; statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- available (1) != enforced (2); received (INDETERMINATE) != enforced (2) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: received finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "INDETERMINATE",
+      "scenario": "control R2 on F-LATE-U2: all receipt statements removed",
+      "scenario_id": "F-LATE-U2-R2",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U2-R3": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "1",
+      "enforced_availability_consistency": "NOT_APPLICABLE",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE_REJECTED",
+      "enforced_rev": "INDETERMINATE",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 1
+        },
+        "enforced": {
+          "availability_consistency": "NOT_APPLICABLE",
+          "candidates": [],
+          "detail": "the payload's use claim carries an identity triple that does not join to the issuer record; the claim is rejected",
+          "flags": [],
+          "grade": "CLAIM_OF_USE_REJECTED",
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_USE_CLAIM_JOIN_FAILURE",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "1",
+          "other_receiving_services": [],
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        }
+      },
+      "inconsistent_evidence": [
+        {
+          "enforcement_point": null,
+          "family": "receipt_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "enforcement_point": "EP-1",
+          "family": "availability_statements",
+          "reason": "revision_id 2 has no issuer record",
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "family": "execution_receipts",
+          "reason": "payload use-claim identity triple does not join to the unique issuer record",
+          "revision_id": 2,
+          "statement_type": "ExecutionPayloadUseClaim"
+        }
+      ],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [
+          {
+            "enforcement_point": null,
+            "family": "receipt_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "ReceiptStatement"
+          },
+          {
+            "enforcement_point": "EP-1",
+            "family": "availability_statements",
+            "reason": "revision_id 2 has no issuer record",
+            "revision_id": 2,
+            "statement_type": "AvailabilityStatement"
+          }
+        ],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "inconsistent evidence excluded: ['receipt_statements rev 2 (revision_id 2 has no issuer record)', 'availability_statements rev 2 (revision_id 2 has no issuer record)', 'execution_receipts rev 2 (payload use-claim identity triple does not join to the unique issuer record)']; statement ack_temporality values present: ['CONTEMPORANEOUS']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (1) != enforced (INDETERMINATE); available (1) != enforced (INDETERMINATE); received (1) != enforced (INDETERMINATE) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: enforced finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "1",
+      "scenario": "control R3 on F-LATE-U2: issuer history truncated to revision 1",
+      "scenario_id": "F-LATE-U2-R3",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U2-R4": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "NOT_APPLICABLE",
+      "enforced_flags": [],
+      "enforced_grade": "NONE",
+      "enforced_rev": "INDETERMINATE",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "NOT_APPLICABLE",
+          "candidates": [],
+          "detail": "the committed payload carries no use claim, so the enforced revision cannot be determined from the execution evidence (enforcement is not inferable from availability or receipt)",
+          "flags": [],
+          "grade": "NONE",
+          "label": "INDETERMINATE",
+          "revision": null,
+          "status": "INDETERMINATE",
+          "sufficiency": "INSUFFICIENT_NO_USE_CLAIM_IN_PAYLOAD",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (INDETERMINATE); available (1) != enforced (INDETERMINATE); received (2) != enforced (INDETERMINATE) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone; UNRESOLVED_ON_EVIDENCE: enforced finding(s) are INDETERMINATE; a policy choice does not substitute for the missing or timing-uncertain evidence",
+      "received_rev": "2",
+      "scenario": "control R4 on F-LATE-U2: use claim stripped from the committed payload (commitments honestly recomputed)",
+      "scenario_id": "F-LATE-U2-R4",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "T1-TAMPERED-PAYLOAD": {
+      "detail": "evidence integrity validation failed before any finding was derived: execution receipt [0] hashes do not recompute over the committed canonical payload",
+      "error": "EvidenceIntegrityError",
+      "kind": "tamper",
+      "outcome": "REJECTED_BY_INTEGRITY_GATE",
+      "scenario_id": "T1-TAMPERED-PAYLOAD"
+    },
+    "T2-RETIMED-AVAILABILITY": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone",
+      "received_rev": "2",
+      "scenario": "tamper control on F-EARLY-U1: the revision-2 availability statement's available_at was edited 10:02 -> 10:20 and its digest honestly recomputed",
+      "scenario_id": "T2-RETIMED-AVAILABILITY",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "T3-EARLY-WITH-LATE-AVAILABILITY": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone",
+      "received_rev": "2",
+      "scenario": "tamper control on F-EARLY-U1: its availability statements were exchanged with the other history's",
+      "scenario_id": "T3-EARLY-WITH-LATE-AVAILABILITY",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "T3-LATE-WITH-EARLY-AVAILABILITY": {
+      "available_rev": "2",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); available (2) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone",
+      "received_rev": "2",
+      "scenario": "tamper control on F-LATE-U1: its availability statements were exchanged with the other history's",
+      "scenario_id": "T3-LATE-WITH-EARLY-AVAILABILITY",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:02:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    }
+  },
+  "histories": {
+    "F-EARLY-U1": {
+      "available_rev": "2",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); available (2) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone",
+      "received_rev": "2",
+      "scenario": "rev2 available at the decision point 10:02 (retrospective statement, issued 2027-03-11); reported use: revision 1; booking to ACCTREF-SYN-A",
+      "scenario_id": "F-EARLY-U1",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:02:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-EARLY-U2": {
+      "available_rev": "2",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "2",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            2
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 2 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "NONE: all four derived revisions agree (rev 2); no governing-basis choice changes any conclusion",
+      "received_rev": "2",
+      "scenario": "rev2 available at the decision point 10:02 (retrospective statement, issued 2027-03-11); reported use: revision 2; booking to ACCTREF-SYN-A",
+      "scenario_id": "F-EARLY-U2",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:02:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U1": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "CONSISTENT",
+      "enforced_flags": [],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "1",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "CONSISTENT",
+          "candidates": [
+            1
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 1 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE",
+          "flags": [],
+          "grade": "CLAIM_OF_USE",
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- effective (2) != enforced (1); received (2) != enforced (1) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone",
+      "received_rev": "2",
+      "scenario": "rev2 available at the decision point 10:20 (retrospective statement, issued 2027-03-11); reported use: revision 1; booking to ACCTREF-SYN-A",
+      "scenario_id": "F-LATE-U1",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    },
+    "F-LATE-U2": {
+      "available_rev": "1",
+      "booked_destination": "ACCTREF-SYN-A",
+      "booking_at": "2027-03-10T10:05:00Z",
+      "booking_time_source": "execution receipt committed canonical payload field booked_at",
+      "conflicted_revisions": [],
+      "conflicts": [
+        {
+          "code": "ENFORCED_NOT_AVAILABLE_AT_DECISION",
+          "detail": "the use claim names revision 2, whose availability at EP-1 is established only from 2027-03-10T10:20:00Z, after the 2027-03-10T10:05:00Z booking"
+        }
+      ],
+      "duplicate_history_records": [],
+      "effective_rev": "2",
+      "enforced_availability_consistency": "INCONSISTENT",
+      "enforced_flags": [
+        "USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY"
+      ],
+      "enforced_grade": "CLAIM_OF_USE",
+      "enforced_rev": "2",
+      "enforcement_point": "EP-1",
+      "enforcing_service": "enforcement-service",
+      "findings": {
+        "available": {
+          "candidates": [
+            1
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid AvailabilityStatement for the executing enforcement point whose available_at is established before the booking instant; the value is the highest WITNESSED unless a validated completeness assertion is in evidence",
+          "highest_actually": null,
+          "label": "1",
+          "revision": 1,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "supplementary_availability_by_point": {},
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 1
+        },
+        "effective": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "destination": "ACCTREF-SYN-A",
+          "detail": "highest-precedence revision whose effective_at interval is established at or before the booking instant on the uniquely indexed issuer history (precedence selection, design rule R6; uniqueness enforced before indexing, R3)",
+          "highest_actually": null,
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "witnessed_revision": 2
+        },
+        "enforced": {
+          "availability_consistency": "INCONSISTENT",
+          "candidates": [
+            2
+          ],
+          "contradicted": false,
+          "corroborated": false,
+          "detail": "use claim for revision 2 read from the execution receipt's committed canonical payload (identity triple, application convention); grade CLAIM_OF_USE; FLAGGED USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY: the claim names revision 2, but its availability at EP-1 is established only after the 2027-03-10T10:05:00Z booking, so the availability evidence does not corroborate the claim. The claim is reported as made and keeps its grade; the evaluator does not call it false -- the availability statement is itself an unsigned assertion, and the discrepancy is preserved, not resolved",
+          "flags": [
+            "USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY"
+          ],
+          "grade": "CLAIM_OF_USE",
+          "label": "2",
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY"
+        },
+        "received": {
+          "candidates": [
+            2
+          ],
+          "completeness_asserted": false,
+          "completeness_invalidations": [],
+          "completeness_valid": false,
+          "detail": "highest-precedence revision with a valid ReceiptStatement naming the enforcing service whose received_at is established before the booking instant; revisions without such a statement are unwitnessed, not 'not received'",
+          "highest_actually": null,
+          "label": "2",
+          "other_receiving_services": [],
+          "revision": 2,
+          "status": "ESTABLISHED",
+          "sufficiency": "SUFFICIENT",
+          "timing_confidence": "ASSERTED_ONLY",
+          "unwitnessed_revisions": [],
+          "witnessed_revision": 2
+        }
+      },
+      "inconsistent_evidence": [],
+      "integrity_validation": {
+        "completeness_invalidations": [],
+        "conflicted_revisions": [],
+        "duplicate_history_records": [],
+        "join_inconsistent_evidence": [],
+        "receipt_hashes_verified": true,
+        "record_digests_verified": true,
+        "validated": true
+      },
+      "notes": "conflicting assertions: ['ENFORCED_NOT_AVAILABLE_AT_DECISION']; statement ack_temporality values present: ['CONTEMPORANEOUS', 'RETROSPECTIVE']; event-time eps: asserted-only 30s [SIM study constant]; anchors bound existence only (design rule R5)",
+      "policy_dependence": "POLICY_REQUIRED: distinguishing the derived revisions matters -- available (1) != enforced (2) -- and which revision governs can only be settled under a declared governing basis (policy), not by the evidence alone",
+      "received_rev": "2",
+      "scenario": "rev2 available at the decision point 10:20 (retrospective statement, issued 2027-03-11); reported use: revision 2; booking to ACCTREF-SYN-A",
+      "scenario_id": "F-LATE-U2",
+      "statement_provenance": [
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:20:00Z",
+          "receiving_service": null,
+          "revision_id": 1,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "RETROSPECTIVE",
+          "asserted_time": "2027-03-10T10:20:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": "EP-1",
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-11T09:00:00Z",
+          "receiving_service": null,
+          "revision_id": 2,
+          "statement_type": "AvailabilityStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-01T00:10:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-01T00:10:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 1,
+          "statement_type": "ReceiptStatement"
+        },
+        {
+          "ack_temporality": "CONTEMPORANEOUS",
+          "asserted_time": "2027-03-10T09:58:00Z",
+          "authentication": "unsigned [SIM: digest only, not a signature]",
+          "enforcement_point": null,
+          "event_timing_confidence": "ASSERTED_ONLY",
+          "existed_by": null,
+          "existence_confidence": "ASSERTED_ONLY",
+          "issued_at": "2027-03-10T09:58:00Z",
+          "receiving_service": "enforcement-service",
+          "revision_id": 2,
+          "statement_type": "ReceiptStatement"
+        }
+      ],
+      "timing_confidence": {
+        "available": "ASSERTED_ONLY",
+        "effective": "ASSERTED_ONLY",
+        "enforced": "ASSERTED_ONLY",
+        "received": "ASSERTED_ONLY"
+      }
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "full_corpus_run": {
+    "command": "python3 tooling/kit/conformance.py",
+    "exit_code": 0,
+    "final_line": "CONFORMANCE OK: 144 vectors, 147 checks, sha256:90adb2fa49d6c5552c3884b18b34f66d1a00ec31414e551c5b7357276903b05d",
+    "pass_lines": 147
+  },
+  "kit": "AER-1 conformance kit 1.6.2 (frozen in tooling/kit/; provenance in tooling/fetch_manifest.json)",
+  "probes": [
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "genuine corpus vector receipt-01 (schema 0.3)",
+      "reference_producer_profile": {
+        "failures": [],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "PASS"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": true
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "synthetic history F-EARLY-U1 receipt (schema 0.4, undeployed)",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "synthetic history F-EARLY-U2 receipt (schema 0.4, undeployed)",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "synthetic history F-LATE-U1 receipt (schema 0.4, undeployed)",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "synthetic history F-LATE-U2 receipt (schema 0.4, undeployed)",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "FAIL",
+      "core_check_failures": [
+        "output_hash does not match sha256(canonical_bytes)"
+      ],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "tamper control T1 receipt (payload claim edited, commitments stale)",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "receipt-removal control R2 on F-EARLY-U1: execution receipt remaining after receipt statements were removed",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "receipt-removal control R2 on F-EARLY-U2: execution receipt remaining after receipt statements were removed",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "receipt-removal control R2 on F-LATE-U1: execution receipt remaining after receipt statements were removed",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    },
+    {
+      "core_check": "PASS",
+      "core_check_failures": [],
+      "id_binding": {
+        "id_verdict": "unverified",
+        "state": "unverified"
+      },
+      "label": "receipt-removal control R2 on F-LATE-U2: execution receipt remaining after receipt statements were removed",
+      "reference_producer_profile": {
+        "failures": [
+          "reference-producer payload omits the 'inputs' member"
+        ],
+        "note": "producer convention (payload 'inputs' member); core verifiers must not require it",
+        "result": "FAIL"
+      },
+      "resolution": "UNSUPPORTED / NOT PERFORMED (offline probe; synthetic receipts are not deployed at any public URL)",
+      "version_and_binding": {
+        "failures": [],
+        "is_legacy": false
+      }
+    }
+  ]
+}
