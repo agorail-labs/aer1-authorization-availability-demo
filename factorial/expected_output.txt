@@ -1,0 +1,47 @@
+factorial availability x reported-use demonstration
++ src/build_fixtures.py --check
+fixtures: 25 files byte-identical to builder output
++ src/evaluator.py
+F-EARLY-U1 effective=2 received=2 available=2 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-EARLY-U2 effective=2 received=2 available=2 enforced=2 grade=CLAIM_OF_USE flags=- conflicts=-
+F-LATE-U1 effective=2 received=2 available=1 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-LATE-U2 effective=2 received=2 available=1 enforced=2 grade=CLAIM_OF_USE flags=USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY conflicts=ENFORCED_NOT_AVAILABLE_AT_DECISION
+C5-CONFLICTING-AVAILABILITY-ONSETS effective=2 received=2 available=1 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-EARLY-U1-R1 effective=2 received=2 available=INDETERMINATE enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-EARLY-U2-R1 effective=2 received=2 available=INDETERMINATE enforced=2 grade=CLAIM_OF_USE flags=- conflicts=-
+F-LATE-U1-R1 effective=2 received=2 available=INDETERMINATE enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-LATE-U2-R1 effective=2 received=2 available=INDETERMINATE enforced=2 grade=CLAIM_OF_USE flags=- conflicts=-
+F-EARLY-U1-R2 effective=2 received=INDETERMINATE available=2 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-EARLY-U2-R2 effective=2 received=INDETERMINATE available=2 enforced=2 grade=CLAIM_OF_USE flags=- conflicts=-
+F-LATE-U1-R2 effective=2 received=INDETERMINATE available=1 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-LATE-U2-R2 effective=2 received=INDETERMINATE available=1 enforced=2 grade=CLAIM_OF_USE flags=USE_CLAIM_INCONSISTENT_WITH_AVAILABILITY conflicts=ENFORCED_NOT_AVAILABLE_AT_DECISION
+F-EARLY-U1-R3 effective=1 received=1 available=1 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-EARLY-U2-R3 effective=1 received=1 available=1 enforced=INDETERMINATE grade=CLAIM_OF_USE_REJECTED flags=- conflicts=-
+F-LATE-U1-R3 effective=1 received=1 available=1 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+F-LATE-U2-R3 effective=1 received=1 available=1 enforced=INDETERMINATE grade=CLAIM_OF_USE_REJECTED flags=- conflicts=-
+F-EARLY-U1-R4 effective=2 received=2 available=2 enforced=INDETERMINATE grade=NONE flags=- conflicts=-
+F-EARLY-U2-R4 effective=2 received=2 available=2 enforced=INDETERMINATE grade=NONE flags=- conflicts=-
+F-LATE-U1-R4 effective=2 received=2 available=1 enforced=INDETERMINATE grade=NONE flags=- conflicts=-
+F-LATE-U2-R4 effective=2 received=2 available=1 enforced=INDETERMINATE grade=NONE flags=- conflicts=-
+T1-TAMPERED-PAYLOAD REJECTED_BY_INTEGRITY_GATE (evidence integrity validation failed before any finding was derived: execution receipt [0] hashes do not recompute over the committed canonical payload)
+T2-RETIMED-AVAILABILITY effective=2 received=2 available=1 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+T3-EARLY-WITH-LATE-AVAILABILITY effective=2 received=2 available=1 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+T3-LATE-WITH-EARLY-AVAILABILITY effective=2 received=2 available=2 enforced=1 grade=CLAIM_OF_USE flags=- conflicts=-
+derived 4 histories and 21 controls
++ src/kit_probe.py
+kit corpus run: exit=0 pass_lines=147
+kit corpus final line: CONFORMANCE OK: 144 vectors, 147 checks, sha256:90adb2fa49d6c5552c3884b18b34f66d1a00ec31414e551c5b7357276903b05d
+probe genuine corpus vector receipt-01 (schema 0.3)              core=PASS profile=PASS id_verdict=unverified
+probe synthetic history F-EARLY-U1 receipt (schema 0.4, undeployed) core=PASS profile=FAIL id_verdict=unverified
+probe synthetic history F-EARLY-U2 receipt (schema 0.4, undeployed) core=PASS profile=FAIL id_verdict=unverified
+probe synthetic history F-LATE-U1 receipt (schema 0.4, undeployed) core=PASS profile=FAIL id_verdict=unverified
+probe synthetic history F-LATE-U2 receipt (schema 0.4, undeployed) core=PASS profile=FAIL id_verdict=unverified
+probe tamper control T1 receipt (payload claim edited, commitments stale) core=FAIL profile=FAIL id_verdict=unverified
+probe receipt-removal control R2 on F-EARLY-U1: execution receipt remaining after receipt statements were removed core=PASS profile=FAIL id_verdict=unverified
+probe receipt-removal control R2 on F-EARLY-U2: execution receipt remaining after receipt statements were removed core=PASS profile=FAIL id_verdict=unverified
+probe receipt-removal control R2 on F-LATE-U1: execution receipt remaining after receipt statements were removed core=PASS profile=FAIL id_verdict=unverified
+probe receipt-removal control R2 on F-LATE-U2: execution receipt remaining after receipt statements were removed core=PASS profile=FAIL id_verdict=unverified
++ src/run_tests.py
+tests: ran=49 failures=0 errors=0 skipped=0
+determinism: generated outputs byte-identical across two runs
+ALL STEPS PASSED
