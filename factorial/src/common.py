@@ -15,12 +15,14 @@ Design properties embodied here:
         the interval [t - eps, t + eps] with eps = 30 s
         (ASSERTED_EPS_SECONDS) [SIM]. A time anchor does NOT narrow
         this eps: an RFC 3161-style token binds a digest (message
-        imprint) to the time in the token (genTime) and so attests
-        that the stamped data EXISTED BY that time; it says nothing
-        about whether the event time asserted inside the data is
-        accurate.
-      - EXISTENCE: a statement anchored at anchored_at is known to
-        have existed by anchored_at. Only when a statement was also
+        imprint) to a timestamp; an accepted conservative
+        existence-by upper bound accounts for timestamp accuracy.
+        This simulation supplies that bound, not a raw genTime or
+        verified timestamp token. It says nothing about whether the
+        event time asserted inside the data is accurate.
+      - EXISTENCE [SIM]: an assumed independently anchored
+        statement is treated as having existed by anchored_at, a
+        supplied conservative upper bound. No anchor is verified. Only when a statement was also
         issued contemporaneously with the event it reports
         (issued_at within eps of the asserted event time) does the
         existence bound cut the event interval's upper tail:
@@ -94,11 +96,12 @@ def anchored_ref(anchored_at: str):
     """An RFC 3161-style time anchor reference [SIM].
 
     Semantics (RFC 3161, sections 1 and 2.1): a TimeStampToken binds a
-    message imprint (a digest of the data) to the time in the token
-    (genTime); it attests that the stamped data existed before that
-    time. It does NOT attest that any time asserted *inside* the data
-    is accurate. `anchored_at` here plays the genTime role for the
-    statement carrying the reference.
+    message imprint (a digest of the data) to a timestamp; a trusted
+    existence-by upper bound accounts for timestamp accuracy. It
+    does NOT attest that any time asserted *inside* the data is
+    accurate. `anchored_at` is an assumed conservative existence-by
+    upper bound for regression tests, not raw genTime. This helper
+    performs no RFC 3161 token verification.
     """
     return {"type": "rfc3161-style-anchor", "anchored_at": anchored_at}
 
@@ -148,7 +151,8 @@ def interval_is_empty(statement: dict, time_field: str) -> bool:
 
 def existence(statement: dict) -> dict:
     """What is known about WHEN a statement existed, kept separate
-    from the event time it asserts."""
+    from the event time it asserts. The anchor confidence label is
+    a simulated evidence assumption, not a cryptographic verdict."""
     ref = statement.get("time_evidence_ref")
     if ref and ref.get("anchored_at"):
         return {"existence_confidence": "INDEPENDENTLY_ANCHORED",
