@@ -4,14 +4,10 @@ A standalone executable demonstration composing AER-1 execution
 receipts (draft-zambo-aer1-26) with the authorization-evidence model
 of draft-garg-audit-authorization-in-force-01 (sections 10–11).
 
-> Status: published as part of v0.3.0 of this repository.
-> Earlier demonstrations: the repository root (v0.1.0) and
-> `pair1/` (v0.2.0).
-
 ## The question
 
-For one booking, four facts are distinct, and each is evidenced by
-a different party:
+For one booking, four findings are distinct, each with
+its own evidence and asserter role:
 
 | Fact | Evidence | Asserter |
 |---|---|---|
@@ -85,20 +81,27 @@ findings depend on them:
 - **An availability statement asserts first availability (onset).**
   It states that the named revision was available to the named
   decision point *from* `available_at` — the time from which the
-  revision was available, in the words of the -01 model. It is not
+  revision was available, in the words of the -01 model. For this
+  synthetic example, availability is assumed to persist through
+  the booking once it begins; outages and reactivation are outside
+  the model. No completeness or real-world observation is proven. It is not
   a mere observation that the revision was available at that time
   with onset unknown. Two statements for one revision at one point
   asserting the same onset agree; asserting *different* onsets,
   they conflict, and the evaluator excludes all of them and records
   `CONFLICTING_AVAILABILITY_ONSETS` rather than choosing one
-  (control C5).
-- **A statement cannot report an event before it was issued.**
+  (control C5). This is a conservative reconciliation rule for
+  nominal asserted onsets, not proof that two overlapping uncertain
+  event intervals could not describe the same physical event.
+- **A statement reporting a past event cannot be issued before that event.**
   Every statement here reports a past event; a statement whose
   `issued_at` precedes the event time it reports — a retrospective
   attestation in particular is issued after the events it attests —
   is rejected as inconsistent evidence. The rejection is temporal,
   not cryptographic: the statement's digest may recompute honestly
-  over the impossible claim.
+  over the inconsistent claim. The check compares nominal asserted
+  timestamps; it is not proof of physical ordering across uncertain
+  or unsynchronized clocks.
 
 ## Controls
 
@@ -119,8 +122,9 @@ fixtures and are evaluated by the same run.
 
 ## Three things "verified" does not mean
 
-The AER-1 kit's core check is run against every receipt in this
-package (see results/RESULTS.md). Keep three claims separate:
+The AER-1 kit's core check is run against the four baseline
+receipts, the T1 tampered receipt, and the receipts remaining after
+R2 (see results/RESULTS.md). Keep three claims separate:
 
 1. **Committed bytes verified** — the kit recomputes the output
    commitment and the metadata block over the receipt's canonical
@@ -179,9 +183,14 @@ SHA256SUMS            checksums over the package
 - All data is synthetic. The receipts are undeployed: the kit's
   public-URL resolution is unsupported offline and is reported as
   not performed; anchor evaluation is not performed (the synthetic
-  receipts carry no anchor profile).
+  receipts carry no anchor profile). The inherited time-anchor
+  helper is a simulation for regression tests only; its hypothetical
+  anchored_at value denotes a pre-established conservative
+  existence-by upper bound inclusive of timestamp accuracy, not raw
+  genTime. It neither verifies RFC 3161 tokens nor authenticates a
+  statement. No actual anchor is supplied in these histories.
 - All statements are unsigned assertions by their named asserters,
-  authenticated only as labelled (digest-bound). Event times carry
+  not authenticated (digest-bound only). Event times carry
   a ±30 s asserted-uncertainty convention; findings are witnessed
   findings — no completeness assertions are in evidence, so nothing
   is promoted to "highest actually in place".
