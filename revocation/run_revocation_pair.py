@@ -52,21 +52,33 @@ def make_member(early, source="retrospective"):
     baseline = seal({"kind":"prior_available","grant":GRANT,"revision":"r1",
                      "worker":WORKER,"time":90,"retained_through":T_DECISION,"issued":140,
                      "revision_digest":prior["sha256"],"asserter":PLATFORM})
+    # Platform-held correlation reference. This record is the platform's own
+    # index entry binding the worker evidence to the issuer change it is
+    # about. It is NOT part of the worker's view: a worker that never saw
+    # the revocation is not shown its digest by being correlated with it.
+    correlation = seal({"kind":"platform_correlation","grant":GRANT,
+                        "change":issue["sha256"],"worker":WORKER,"decision":DECISION,
+                        "asserter":PLATFORM,"recorded":140,
+                        "visibility":"platform_held_not_worker_visible"})
     if source == "retrospective":
-        worker = seal({"kind":"first_available_assertion","grant":GRANT,"change":issue["sha256"],
+        worker = seal({"kind":"first_available_assertion","grant":GRANT,
+                       "revision":"r2",
                        "worker":WORKER,"decision":DECISION,"asserter":PLATFORM,
                        "first_available":115 if early else 130,"issued":140,
                        "retained_through":140,
                        "scope":"complete_worker_view_for_grant"})
     elif source == "contemporaneous":
-        worker = seal({"kind":"decision_snapshot","grant":GRANT,"change":issue["sha256"],
+        visible = ([{"revision":"r2","digest":issue["sha256"]}] if early
+                   else [{"revision":"r1","digest":prior["sha256"]}])
+        worker = seal({"kind":"decision_snapshot","grant":GRANT,
                        "worker":WORKER,"decision":DECISION,"asserter":PLATFORM,
                        "observed_at":T_DECISION,"issued":T_DECISION,
                        "state":"revoked" if early else "prior_only",
+                       "visible_revisions":visible,
                        "scope":"complete_worker_view_for_grant"})
     else:
         raise ValueError("unknown evidence source")
-    return {"prior_grant":prior,"issuer":issue,"boundary":boundary,"decision":decision,"baseline":baseline,"worker":worker}
+    return {"prior_grant":prior,"issuer":issue,"boundary":boundary,"decision":decision,"baseline":baseline,"worker":worker,"platform_correlation":correlation}
 
 def evaluate(member):
     prior, issue, boundary, decision, baseline = (verify(member[k]) for k in
@@ -97,12 +109,23 @@ def evaluate(member):
             "inconsistent modeled route")
     worker_status, evidence_kind = UNKNOWN, "absent"
     if member.get("worker") is not None:
+        require(member.get("platform_correlation") is not None,
+                "missing platform correlation for worker evidence")
+        c = verify(member["platform_correlation"])
+        require(c["kind"]=="platform_correlation" and c["asserter"]==PLATFORM and
+                c["grant"]==issue["grant"] and c["change"]==issue["sha256"] and
+                c["worker"]==decision["worker"] and c["decision"]==decision["decision"] and
+                c["visibility"]=="platform_held_not_worker_visible",
+                "platform correlation does not bind this grant, change and decision")
         w = verify(member["worker"])
-        require(w["grant"]==issue["grant"] and w["change"]==issue["sha256"] and
+        require("change" not in w,
+                "worker record carries a platform correlation reference as if worker-visible")
+        require(w["grant"]==issue["grant"] and
                 w["worker"]==decision["worker"] and w["decision"]==decision["decision"] and
                 w["asserter"]==PLATFORM and w.get("scope")=="complete_worker_view_for_grant",
-                "worker evidence is not scoped to this decision, grant and issuer change")
+                "worker evidence is not scoped to this decision and grant")
         if w["kind"]=="first_available_assertion":
+            require(w.get("revision")=="r2", "retrospective assertion names the wrong revision")
             logical_time(w, "first_available", "issued", "retained_through")
             require(boundary["time"] <= w["first_available"] <= w["retained_through"] <= w["issued"] and
                     w["issued"] > decision["time"] and w["retained_through"] >= decision["time"],
@@ -113,6 +136,11 @@ def evaluate(member):
             logical_time(w, "observed_at", "issued")
             require(w["observed_at"]==w["issued"]==decision["time"], "not a decision-time snapshot")
             require(w["state"] in ("revoked","prior_only"), "unknown snapshot state")
+            expected_visible = ([{"revision":"r2","digest":issue["sha256"]}]
+                                if w["state"]=="revoked"
+                                else [{"revision":"r1","digest":prior["sha256"]}])
+            require(w.get("visible_revisions")==expected_visible,
+                    "contradictory visibility assertion: snapshot state does not match the revisions it lists as visible")
             worker_status = "revoked" if w["state"]=="revoked" else "prior_active_revision_only"
             evidence_kind = "synthetic_contemporaneous_snapshot"
         else:

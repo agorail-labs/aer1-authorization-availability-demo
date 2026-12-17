@@ -5,7 +5,7 @@ class RevocationPairTests(unittest.TestCase):
     def test_shared_evidence(self):
         for source in ("retrospective","contemporaneous"):
             p=pair(source)
-            for field in ("prior_grant","issuer","boundary","decision","baseline"):
+            for field in ("prior_grant","issuer","boundary","decision","baseline","platform_correlation"):
                 self.assertEqual(p["early"][field],p["late"][field])
 
     def test_matched_results(self):
@@ -42,7 +42,7 @@ class RevocationPairTests(unittest.TestCase):
 
     def test_wrong_scope_even_when_resealed(self):
         for field,value in (("grant","issuer.example/other"),("worker","other"),("decision","other"),
-                            ("asserter","boundary.example"),("change","other"),("scope","incomplete")):
+                            ("asserter","boundary.example"),("scope","incomplete")):
             with self.subTest(field=field):
                 member=make_member(True)
                 member["worker"]=seal({**member["worker"],field:value})
@@ -103,6 +103,61 @@ class RevocationPairTests(unittest.TestCase):
 
     def test_unknown_evidence_not_negative_fact(self):
         m=make_member(False)
+        del m["worker"]
+        self.assertEqual(evaluate(m)["worker_available"],UNKNOWN)
+
+    # --- Controls added after Tymofii Pidlisnyi's independent reproduction
+    # (16 Dec 2026): the late snapshot carried the revocation digest even
+    # though it asserted the worker saw only the prior revision. ---
+
+    def test_late_snapshot_worker_record_has_no_revocation_digest(self):
+        import json as _json
+        for source in ("retrospective","contemporaneous"):
+            m=make_member(False,source)
+            self.assertNotIn(m["issuer"]["sha256"], _json.dumps(m["worker"],sort_keys=True))
+            # The digest lives only in the platform-held correlation record.
+            self.assertEqual(m["platform_correlation"]["change"], m["issuer"]["sha256"])
+            self.assertEqual(m["platform_correlation"]["visibility"],
+                             "platform_held_not_worker_visible")
+
+    def test_contradictory_visibility_assertion_resealed(self):
+        # Late snapshot resealed so its visible set includes the revocation
+        # while its state still claims prior-only: must be refused.
+        m=make_member(False,"contemporaneous")
+        m["worker"]=seal({**m["worker"],
+                          "visible_revisions":[{"revision":"r2","digest":m["issuer"]["sha256"]}]})
+        with self.assertRaisesRegex(ValueError,"contradictory visibility"):
+            evaluate(m)
+        # Early snapshot claiming revoked while listing only the prior revision.
+        m=make_member(True,"contemporaneous")
+        m["worker"]=seal({**m["worker"],
+                          "visible_revisions":[{"revision":"r1","digest":m["prior_grant"]["sha256"]}]})
+        with self.assertRaisesRegex(ValueError,"contradictory visibility"):
+            evaluate(m)
+        # A worker record that smuggles the correlation digest back in.
+        m=make_member(False,"contemporaneous")
+        m["worker"]=seal({**m["worker"],"change":m["issuer"]["sha256"]})
+        with self.assertRaisesRegex(ValueError,"platform correlation"):
+            evaluate(m)
+
+    def test_incorrect_grant_binding_in_correlation(self):
+        for field,value in (("grant","issuer.example/other"),("change","0"*64),
+                            ("decision","other"),("worker","other")):
+            with self.subTest(field=field):
+                m=make_member(True)
+                m["platform_correlation"]=seal({**m["platform_correlation"],field:value})
+                with self.assertRaises(ValueError):
+                    evaluate(m)
+
+    def test_missing_worker_evidence_binding(self):
+        # Worker evidence without its platform correlation binding is refused,
+        # not silently accepted; and worker evidence absent entirely stays
+        # indeterminate rather than becoming a negative finding.
+        m=make_member(True)
+        del m["platform_correlation"]
+        with self.assertRaisesRegex(ValueError,"missing platform correlation"):
+            evaluate(m)
+        m=make_member(True)
         del m["worker"]
         self.assertEqual(evaluate(m)["worker_available"],UNKNOWN)
 

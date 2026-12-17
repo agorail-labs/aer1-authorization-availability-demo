@@ -52,7 +52,7 @@ cmp /tmp/revocation-output.json expected_output.json
 python -m unittest -v
 ```
 
-Fourteen tests cover the shared evidence, both source variants, evidence ablation, absence of proof of actual application/policy verdict, tamper detection, resealed scope mismatch, modeled-route ordering, late statement mislabeled as contemporaneous, issuer and prior-grant binding, distinct platform asserter, explicit continuous coverage, malformed logical times, and missing rather than negative evidence.
+Eighteen tests cover the shared evidence, both source variants, evidence ablation, absence of proof of actual application/policy verdict, tamper detection, resealed scope mismatch, modeled-route ordering, late statement mislabeled as contemporaneous, issuer and prior-grant binding, distinct platform asserter, explicit continuous coverage, malformed logical times, and missing rather than negative evidence. Four further tests, added in the correction described below, cover the separation of platform-held correlation from worker-visible revisions, contradictory visibility assertions, incorrect grant binding in the correlation record, and missing worker-evidence binding.
 
 ## Relationship to APS-06
 
@@ -64,3 +64,16 @@ References:
 - APS-06 Section 5.3: https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-5.3
 
 All synthetic data and code in this directory are offered under the parent repository's MIT license. No independent validation of this new variant is claimed; reviewers may read the fixture and derive findings independently.
+
+## Correction (additive, after independent reproduction)
+
+On 16 December 2026 Tymofii Pidlisnyi evaluated this fixture with a separate reader, recorded his answers before opening the expected output, and reported all 40 compared fields matching (the evaluation was not fully blind: the expected difference between the histories had been described to him beforehand; he authorized citation of both of his reproductions). He observed that the late worker snapshot contained the revocation digest while asserting that the worker sees only the prior revision.
+
+That observation was correct. The snapshot conflated two different things: a correlation reference held by the platform, which indexes the worker evidence against the issuer change it concerns, and the revisions actually visible to the worker. This correction, on a separate branch and without altering the originally tested commit or any earlier release, separates them:
+
+- A new platform-held record (`platform_correlation`, asserter: the platform, marked `platform_held_not_worker_visible`) carries the binding to the correct grant, revocation event (change digest), decision point and decision. Verifiable binding is preserved through this record.
+- Worker records no longer carry the revocation digest. A contemporaneous snapshot lists the revisions actually visible to the worker (`visible_revisions`): the revocation in the early history, the prior revision only in the late history. The late snapshot therefore no longer implies the worker observed the revocation.
+- The evaluator refuses contradictory visibility assertions (a snapshot whose state and visible set disagree, or a worker record carrying the correlation digest), an incorrectly bound correlation record (wrong grant, change, worker or decision), and worker evidence presented without its correlation binding. Worker evidence absent entirely still yields indeterminate, not a negative finding.
+- The retrospective/contemporaneous distinction is unchanged: the `first_available_assertion` remains a retrospective platform assertion; the `decision_snapshot` remains the synthetic contemporaneous control. Neither establishes historical truth.
+
+All findings are unchanged: issuer effective and boundary accepted are revoked in both histories; worker view differs; reported use is r1; actual application, enforcement, historical truth and APS conformance remain **not established**. Under APS-06 section 5.3, on the stated assumptions (the boundary has accepted the revocation of a delegation in the evaluated chain before admission), the boundary must refuse admission in both histories; worker visibility is a separate evidentiary finding and changes nothing about that refusal.

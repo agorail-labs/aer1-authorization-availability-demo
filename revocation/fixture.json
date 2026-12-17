@@ -1,278 +1,332 @@
 {
-  "contemporaneous": {
-    "early": {
-      "baseline": {
-        "asserter": "platform.example",
-        "grant": "issuer.example/grant-1",
-        "issued": 140,
-        "kind": "prior_available",
-        "retained_through": 120,
-        "revision": "r1",
-        "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
-        "time": 90,
-        "worker": "platform.example/worker-1"
-      },
-      "boundary": {
-        "asserter": "boundary.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "grant": "issuer.example/grant-1",
-        "kind": "accepted_revocation",
-        "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
-        "time": 110
-      },
-      "decision": {
-        "actual_execution": "not_established",
-        "asserter": "platform.example",
-        "decision": "decision-1",
-        "grant": "issuer.example/grant-1",
-        "kind": "reported_decision",
-        "reported_outcome": "allow",
-        "reported_used": "r1",
-        "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
-        "time": 120,
-        "worker": "platform.example/worker-1"
-      },
-      "issuer": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "terminal_revocation",
-        "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "prior_revision": "r1",
-        "revision": "r2",
-        "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "status": "revoked",
-        "time": 100
-      },
-      "prior_grant": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "active_grant",
-        "revision": "r1",
-        "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "status": "active",
-        "time": 80
-      },
-      "worker": {
-        "asserter": "platform.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "decision": "decision-1",
-        "grant": "issuer.example/grant-1",
-        "issued": 120,
-        "kind": "decision_snapshot",
-        "observed_at": 120,
-        "scope": "complete_worker_view_for_grant",
-        "sha256": "71a5e1ce6e775d53f90be846b82e48ba52e9d951ec8a1b74f756cc5d1748f549",
-        "state": "revoked",
-        "worker": "platform.example/worker-1"
-      }
+    "contemporaneous": {
+        "early": {
+            "baseline": {
+                "asserter": "platform.example",
+                "grant": "issuer.example/grant-1",
+                "issued": 140,
+                "kind": "prior_available",
+                "retained_through": 120,
+                "revision": "r1",
+                "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
+                "time": 90,
+                "worker": "platform.example/worker-1"
+            },
+            "boundary": {
+                "asserter": "boundary.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "grant": "issuer.example/grant-1",
+                "kind": "accepted_revocation",
+                "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
+                "time": 110
+            },
+            "decision": {
+                "actual_execution": "not_established",
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "reported_decision",
+                "reported_outcome": "allow",
+                "reported_used": "r1",
+                "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
+                "time": 120,
+                "worker": "platform.example/worker-1"
+            },
+            "issuer": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "terminal_revocation",
+                "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "prior_revision": "r1",
+                "revision": "r2",
+                "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "status": "revoked",
+                "time": 100
+            },
+            "platform_correlation": {
+                "asserter": "platform.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "platform_correlation",
+                "recorded": 140,
+                "sha256": "d065e5f74e30bed00c0e924abf35ed0aa2fe4d53a0c649531e23d41f8ddc923d",
+                "visibility": "platform_held_not_worker_visible",
+                "worker": "platform.example/worker-1"
+            },
+            "prior_grant": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "active_grant",
+                "revision": "r1",
+                "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "status": "active",
+                "time": 80
+            },
+            "worker": {
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "issued": 120,
+                "kind": "decision_snapshot",
+                "observed_at": 120,
+                "scope": "complete_worker_view_for_grant",
+                "sha256": "c8fa5e76e5e6dd2ba18db78b9d6f61260effe645c24a3c669ddb7cefd23989cc",
+                "state": "revoked",
+                "visible_revisions": [
+                    {
+                        "digest": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                        "revision": "r2"
+                    }
+                ],
+                "worker": "platform.example/worker-1"
+            }
+        },
+        "late": {
+            "baseline": {
+                "asserter": "platform.example",
+                "grant": "issuer.example/grant-1",
+                "issued": 140,
+                "kind": "prior_available",
+                "retained_through": 120,
+                "revision": "r1",
+                "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
+                "time": 90,
+                "worker": "platform.example/worker-1"
+            },
+            "boundary": {
+                "asserter": "boundary.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "grant": "issuer.example/grant-1",
+                "kind": "accepted_revocation",
+                "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
+                "time": 110
+            },
+            "decision": {
+                "actual_execution": "not_established",
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "reported_decision",
+                "reported_outcome": "allow",
+                "reported_used": "r1",
+                "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
+                "time": 120,
+                "worker": "platform.example/worker-1"
+            },
+            "issuer": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "terminal_revocation",
+                "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "prior_revision": "r1",
+                "revision": "r2",
+                "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "status": "revoked",
+                "time": 100
+            },
+            "platform_correlation": {
+                "asserter": "platform.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "platform_correlation",
+                "recorded": 140,
+                "sha256": "d065e5f74e30bed00c0e924abf35ed0aa2fe4d53a0c649531e23d41f8ddc923d",
+                "visibility": "platform_held_not_worker_visible",
+                "worker": "platform.example/worker-1"
+            },
+            "prior_grant": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "active_grant",
+                "revision": "r1",
+                "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "status": "active",
+                "time": 80
+            },
+            "worker": {
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "issued": 120,
+                "kind": "decision_snapshot",
+                "observed_at": 120,
+                "scope": "complete_worker_view_for_grant",
+                "sha256": "4867da2d6c171ee861fe42948c4efb9107bc9d72a45cadf1e1a725d21bac23c6",
+                "state": "prior_only",
+                "visible_revisions": [
+                    {
+                        "digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                        "revision": "r1"
+                    }
+                ],
+                "worker": "platform.example/worker-1"
+            }
+        }
     },
-    "late": {
-      "baseline": {
-        "asserter": "platform.example",
-        "grant": "issuer.example/grant-1",
-        "issued": 140,
-        "kind": "prior_available",
-        "retained_through": 120,
-        "revision": "r1",
-        "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
-        "time": 90,
-        "worker": "platform.example/worker-1"
-      },
-      "boundary": {
-        "asserter": "boundary.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "grant": "issuer.example/grant-1",
-        "kind": "accepted_revocation",
-        "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
-        "time": 110
-      },
-      "decision": {
-        "actual_execution": "not_established",
-        "asserter": "platform.example",
-        "decision": "decision-1",
-        "grant": "issuer.example/grant-1",
-        "kind": "reported_decision",
-        "reported_outcome": "allow",
-        "reported_used": "r1",
-        "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
-        "time": 120,
-        "worker": "platform.example/worker-1"
-      },
-      "issuer": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "terminal_revocation",
-        "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "prior_revision": "r1",
-        "revision": "r2",
-        "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "status": "revoked",
-        "time": 100
-      },
-      "prior_grant": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "active_grant",
-        "revision": "r1",
-        "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "status": "active",
-        "time": 80
-      },
-      "worker": {
-        "asserter": "platform.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "decision": "decision-1",
-        "grant": "issuer.example/grant-1",
-        "issued": 120,
-        "kind": "decision_snapshot",
-        "observed_at": 120,
-        "scope": "complete_worker_view_for_grant",
-        "sha256": "0ea1add7a9bc8f16dce32f1fc3a9740fee917ad7f2e787e88444bd7b3bd58203",
-        "state": "prior_only",
-        "worker": "platform.example/worker-1"
-      }
+    "retrospective": {
+        "early": {
+            "baseline": {
+                "asserter": "platform.example",
+                "grant": "issuer.example/grant-1",
+                "issued": 140,
+                "kind": "prior_available",
+                "retained_through": 120,
+                "revision": "r1",
+                "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
+                "time": 90,
+                "worker": "platform.example/worker-1"
+            },
+            "boundary": {
+                "asserter": "boundary.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "grant": "issuer.example/grant-1",
+                "kind": "accepted_revocation",
+                "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
+                "time": 110
+            },
+            "decision": {
+                "actual_execution": "not_established",
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "reported_decision",
+                "reported_outcome": "allow",
+                "reported_used": "r1",
+                "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
+                "time": 120,
+                "worker": "platform.example/worker-1"
+            },
+            "issuer": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "terminal_revocation",
+                "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "prior_revision": "r1",
+                "revision": "r2",
+                "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "status": "revoked",
+                "time": 100
+            },
+            "platform_correlation": {
+                "asserter": "platform.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "platform_correlation",
+                "recorded": 140,
+                "sha256": "d065e5f74e30bed00c0e924abf35ed0aa2fe4d53a0c649531e23d41f8ddc923d",
+                "visibility": "platform_held_not_worker_visible",
+                "worker": "platform.example/worker-1"
+            },
+            "prior_grant": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "active_grant",
+                "revision": "r1",
+                "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "status": "active",
+                "time": 80
+            },
+            "worker": {
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "first_available": 115,
+                "grant": "issuer.example/grant-1",
+                "issued": 140,
+                "kind": "first_available_assertion",
+                "retained_through": 140,
+                "revision": "r2",
+                "scope": "complete_worker_view_for_grant",
+                "sha256": "155a093c5bcfe961318726ef8777b0ae5407f4e46f3cd844439dd2d02be25bcc",
+                "worker": "platform.example/worker-1"
+            }
+        },
+        "late": {
+            "baseline": {
+                "asserter": "platform.example",
+                "grant": "issuer.example/grant-1",
+                "issued": 140,
+                "kind": "prior_available",
+                "retained_through": 120,
+                "revision": "r1",
+                "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
+                "time": 90,
+                "worker": "platform.example/worker-1"
+            },
+            "boundary": {
+                "asserter": "boundary.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "grant": "issuer.example/grant-1",
+                "kind": "accepted_revocation",
+                "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
+                "time": 110
+            },
+            "decision": {
+                "actual_execution": "not_established",
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "reported_decision",
+                "reported_outcome": "allow",
+                "reported_used": "r1",
+                "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
+                "time": 120,
+                "worker": "platform.example/worker-1"
+            },
+            "issuer": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "terminal_revocation",
+                "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "prior_revision": "r1",
+                "revision": "r2",
+                "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "status": "revoked",
+                "time": 100
+            },
+            "platform_correlation": {
+                "asserter": "platform.example",
+                "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
+                "decision": "decision-1",
+                "grant": "issuer.example/grant-1",
+                "kind": "platform_correlation",
+                "recorded": 140,
+                "sha256": "d065e5f74e30bed00c0e924abf35ed0aa2fe4d53a0c649531e23d41f8ddc923d",
+                "visibility": "platform_held_not_worker_visible",
+                "worker": "platform.example/worker-1"
+            },
+            "prior_grant": {
+                "asserter": "issuer.example",
+                "grant": "issuer.example/grant-1",
+                "kind": "active_grant",
+                "revision": "r1",
+                "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
+                "status": "active",
+                "time": 80
+            },
+            "worker": {
+                "asserter": "platform.example",
+                "decision": "decision-1",
+                "first_available": 130,
+                "grant": "issuer.example/grant-1",
+                "issued": 140,
+                "kind": "first_available_assertion",
+                "retained_through": 140,
+                "revision": "r2",
+                "scope": "complete_worker_view_for_grant",
+                "sha256": "2f895568486378d3d925fb39a75774fd290c394dff810d76fad0469b948d23e7",
+                "worker": "platform.example/worker-1"
+            }
+        }
     }
-  },
-  "retrospective": {
-    "early": {
-      "baseline": {
-        "asserter": "platform.example",
-        "grant": "issuer.example/grant-1",
-        "issued": 140,
-        "kind": "prior_available",
-        "retained_through": 120,
-        "revision": "r1",
-        "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
-        "time": 90,
-        "worker": "platform.example/worker-1"
-      },
-      "boundary": {
-        "asserter": "boundary.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "grant": "issuer.example/grant-1",
-        "kind": "accepted_revocation",
-        "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
-        "time": 110
-      },
-      "decision": {
-        "actual_execution": "not_established",
-        "asserter": "platform.example",
-        "decision": "decision-1",
-        "grant": "issuer.example/grant-1",
-        "kind": "reported_decision",
-        "reported_outcome": "allow",
-        "reported_used": "r1",
-        "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
-        "time": 120,
-        "worker": "platform.example/worker-1"
-      },
-      "issuer": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "terminal_revocation",
-        "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "prior_revision": "r1",
-        "revision": "r2",
-        "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "status": "revoked",
-        "time": 100
-      },
-      "prior_grant": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "active_grant",
-        "revision": "r1",
-        "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "status": "active",
-        "time": 80
-      },
-      "worker": {
-        "asserter": "platform.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "decision": "decision-1",
-        "first_available": 115,
-        "grant": "issuer.example/grant-1",
-        "issued": 140,
-        "kind": "first_available_assertion",
-        "retained_through": 140,
-        "scope": "complete_worker_view_for_grant",
-        "sha256": "9e99b56df901407b3b4e9b240af72e696eb69e089e32816a4757fdacea13aa68",
-        "worker": "platform.example/worker-1"
-      }
-    },
-    "late": {
-      "baseline": {
-        "asserter": "platform.example",
-        "grant": "issuer.example/grant-1",
-        "issued": 140,
-        "kind": "prior_available",
-        "retained_through": 120,
-        "revision": "r1",
-        "revision_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "a293d2895fdd09532cc3ff699aa3d46bca67f77e1628ebaf1da5c3ccbedfbca4",
-        "time": 90,
-        "worker": "platform.example/worker-1"
-      },
-      "boundary": {
-        "asserter": "boundary.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "grant": "issuer.example/grant-1",
-        "kind": "accepted_revocation",
-        "sha256": "c9b2aebbfc2c7d1b45fc0fdd6725d67de68e39abfe8f75e1020d440bcf6ab7a6",
-        "time": 110
-      },
-      "decision": {
-        "actual_execution": "not_established",
-        "asserter": "platform.example",
-        "decision": "decision-1",
-        "grant": "issuer.example/grant-1",
-        "kind": "reported_decision",
-        "reported_outcome": "allow",
-        "reported_used": "r1",
-        "reported_used_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "sha256": "c3d9aecb2d4fb24afba47ab4ec13f4b0af7ed5754a86ceb7c9e28e9d0f4fce70",
-        "time": 120,
-        "worker": "platform.example/worker-1"
-      },
-      "issuer": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "terminal_revocation",
-        "prior_digest": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "prior_revision": "r1",
-        "revision": "r2",
-        "sha256": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "status": "revoked",
-        "time": 100
-      },
-      "prior_grant": {
-        "asserter": "issuer.example",
-        "grant": "issuer.example/grant-1",
-        "kind": "active_grant",
-        "revision": "r1",
-        "sha256": "026ec446dce777546ed4b2e79f8c7ae397531ab061c3728027a4a4fc49461828",
-        "status": "active",
-        "time": 80
-      },
-      "worker": {
-        "asserter": "platform.example",
-        "change": "24a166b1d43097cd010ee2795273b1e88dfdfb2110c3f62551605254cf00c1fc",
-        "decision": "decision-1",
-        "first_available": 130,
-        "grant": "issuer.example/grant-1",
-        "issued": 140,
-        "kind": "first_available_assertion",
-        "retained_through": 140,
-        "scope": "complete_worker_view_for_grant",
-        "sha256": "95d661f98898544c81885ec41b54a389338e2f1a481f0dba086a7c696e2f4782",
-        "worker": "platform.example/worker-1"
-      }
-    }
-  }
 }
