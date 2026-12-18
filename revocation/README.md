@@ -77,3 +77,15 @@ That observation was correct. The snapshot conflated two different things: a cor
 - The retrospective/contemporaneous distinction is unchanged: the `first_available_assertion` remains a retrospective platform assertion; the `decision_snapshot` remains the synthetic contemporaneous control. Neither establishes historical truth.
 
 All findings are unchanged: issuer effective and boundary accepted are revoked in both histories; worker view differs; reported use is r1; actual application, enforcement, historical truth and APS conformance remain **not established**. Under APS-06 section 5.3, on the stated assumptions (the boundary has accepted the revocation of a delegation in the evaluated chain before admission), the boundary must refuse admission in both histories; worker visibility is a separate evidentiary finding and changes nothing about that refusal.
+
+## Timestamp clarification (additive, 18 December 2026)
+
+Reviewing the correction above as code (he stated explicitly that he had not rerun the evaluator), Tymofii Pidlisnyi asked whether the `platform_correlation` record's `recorded` field is intended to establish when the correlation occurred, or is informational, noting that consistency between recorded timestamps should be distinguished from evidence that establishes when the correlation actually took place.
+
+The field is **informational only**, and this clarification makes that explicit in the record construction, in the evaluator, and here:
+
+- `recorded` is the platform's own asserted logical timestamp on its index entry. The evaluator does not read it and no finding depends on it.
+- Mutually consistent asserted timestamps across these records therefore establish nothing about when the correlation actually occurred. Independently verified event timing would require evidence of a different kind, which this example does not carry.
+- A regression test (`test_recorded_timestamp_is_informational`) pins the property: resealing the correlation record with any other `recorded` value — earlier than the decision, equal to it, or far later — leaves every finding unchanged.
+
+No fixture, finding or historical result changes: the four distinct findings (issuer **effective**, boundary **received/accepted**, worker **available**, **reported used**) stand exactly as before, and the evaluator output remains identical to `expected_output.json`.

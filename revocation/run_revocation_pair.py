@@ -56,6 +56,14 @@ def make_member(early, source="retrospective"):
     # index entry binding the worker evidence to the issuer change it is
     # about. It is NOT part of the worker's view: a worker that never saw
     # the revocation is not shown its digest by being correlated with it.
+    # The record's `recorded` value is the platform's own asserted logical
+    # timestamp. It is INFORMATIONAL ONLY: the evaluator deliberately does
+    # not read it, no finding depends on it, and consistency between
+    # asserted timestamps in these records does not establish when the
+    # correlation actually occurred. Independently verified event timing
+    # would require evidence of a different kind, which this example does
+    # not carry. (Clarified 18 December 2026 following Tymofii Pidlisnyi's
+    # code review of this correction; see README.)
     correlation = seal({"kind":"platform_correlation","grant":GRANT,
                         "change":issue["sha256"],"worker":WORKER,"decision":DECISION,
                         "asserter":PLATFORM,"recorded":140,
@@ -112,6 +120,12 @@ def evaluate(member):
         require(member.get("platform_correlation") is not None,
                 "missing platform correlation for worker evidence")
         c = verify(member["platform_correlation"])
+        # NOTE: c["recorded"] is intentionally not consulted here. It is an
+        # asserted, informational timestamp (see make_member); using it to
+        # support any temporal finding would overclaim, because nothing in
+        # this evidence independently establishes when the correlation
+        # actually occurred. test_recorded_timestamp_is_informational pins
+        # this: findings are invariant under any resealed `recorded` value.
         require(c["kind"]=="platform_correlation" and c["asserter"]==PLATFORM and
                 c["grant"]==issue["grant"] and c["change"]==issue["sha256"] and
                 c["worker"]==decision["worker"] and c["decision"]==decision["decision"] and

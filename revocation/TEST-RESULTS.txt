@@ -12,12 +12,13 @@ test_missing_worker_evidence_binding (test_revocation_pair.RevocationPairTests.t
 test_no_proof_of_application_or_admission_policy (test_revocation_pair.RevocationPairTests.test_no_proof_of_application_or_admission_policy) ... ok
 test_platform_not_worker_is_asserter (test_revocation_pair.RevocationPairTests.test_platform_not_worker_is_asserter) ... ok
 test_prior_grant_binding (test_revocation_pair.RevocationPairTests.test_prior_grant_binding) ... ok
+test_recorded_timestamp_is_informational (test_revocation_pair.RevocationPairTests.test_recorded_timestamp_is_informational) ... ok
 test_shared_evidence (test_revocation_pair.RevocationPairTests.test_shared_evidence) ... ok
 test_tamper (test_revocation_pair.RevocationPairTests.test_tamper) ... ok
 test_unknown_evidence_not_negative_fact (test_revocation_pair.RevocationPairTests.test_unknown_evidence_not_negative_fact) ... ok
 test_wrong_scope_even_when_resealed (test_revocation_pair.RevocationPairTests.test_wrong_scope_even_when_resealed) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.009s
+Ran 19 tests in 0.018s
 
 OK

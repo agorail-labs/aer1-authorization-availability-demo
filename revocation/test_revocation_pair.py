@@ -149,6 +149,23 @@ class RevocationPairTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     evaluate(m)
 
+    def test_recorded_timestamp_is_informational(self):
+        # The platform_correlation record's `recorded` value is an asserted,
+        # informational timestamp only. Resealing the record with any other
+        # value -- earlier than the decision, equal to it, or far later --
+        # must leave every finding unchanged: consistency between asserted
+        # timestamps does not establish when the correlation occurred, and
+        # no temporal finding may be derived from this field.
+        for source in ("retrospective","contemporaneous"):
+            for name,m in pair(source).items():
+                baseline=evaluate(m)
+                for recorded in (0,1,119,120,121,999999):
+                    with self.subTest(source=source,member=name,recorded=recorded):
+                        m2=copy.deepcopy(m)
+                        m2["platform_correlation"]=seal({**m["platform_correlation"],
+                                                         "recorded":recorded})
+                        self.assertEqual(evaluate(m2),baseline)
+
     def test_missing_worker_evidence_binding(self):
         # Worker evidence without its platform correlation binding is refused,
         # not silently accepted; and worker evidence absent entirely stays
